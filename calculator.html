@@ -1,6 +1,6 @@
 <!--
-  v8候補版（2026-12-08、Liquid Glass適用の試作）
-  - 公開版は v6（doujin-calculator-polished-v6.html）のままです。このファイルは候補版です。
+  v8（2026-12-08、Liquid Glass適用）
+  - 2026-12-09に公開版として採用。公開版はこのファイルです。
   - v6 からの変更点は2つだけ：(a)「3. 計算結果」カードを GlassCard にした
     (b)「計算結果をコピーする」ボタンを GlassActionButton にした（コピー文面は v6 と同一）。
     それ以外（料金表・計算式・デザイン）は v6 と同じです。
@@ -17,7 +17,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DL同人 手数料・売上計算（v8候補版） | ちゃなのホームページ</title>
+<title>DL同人 手数料・売上計算 | ちゃなのホームページ</title>
 <meta name="description" content="FANZA同人／DLsiteの販売価格から、1本あたりの手取りと目標達成に必要な本数がすぐ分かる無料の計算ツール。公式の卸価格表にもとづいて計算します。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DL同人 手数料・売上計算 | ちゃなのホームページ">
@@ -297,7 +297,7 @@ transition: transform .18s cubic-bezier(.34,1.56,.64,1), background-color .15s e
 .nav-item { width: 100%;}
 }
 
-/* ---------- v8：候補版の注記バー ---------- */
+/* ---------- v8：注記バー ---------- */
 .v8note { background: #eff6ff; border: 1px dashed #93c5fd; border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #1e293b; text-align: center; margin: 0 0 16px;}
 /* v8修正：v6 の `* { box-sizing: border-box }` はレイヤーなしのため、Tailwind の .box-content（レイヤー付き）に勝ってしまう。
    コピーボタンのラベル箱だけ content-box に戻す（これがないとラベル末尾が切れる）。 */
@@ -1254,7 +1254,7 @@ body {
 <p class="sub">FANZA同人／DLsiteの販売価格から、<strong>1本あたりの手取り</strong>と<strong>目標達成に必要な本数</strong>がすぐ分かる計算機。価格はすべて税込。無料・登録不要です。</p>
 </header>
 
-<p class="v8note">✦ v8候補版：計算結果カードとコピーボタンにLiquid Glassを適用した試作です。公開版はv6のままです。</p>
+<p class="v8note">✦ 計算結果カードとコピーボタンにLiquid Glassを適用しています。</p>
 
 <p class="howto-title">✦ あそびかた</p>
 <div class="howto" aria-label="使い方">
@@ -1397,7 +1397,7 @@ FANZA同人公式「販売について」<br>
 <div class="card" id="updates">
 <h2>✦ 更新履歴</h2>
 <ul class="note" style="list-style:none; padding-left:0;">
-<li><strong>2026-12-08</strong>　v8候補版：計算結果カードとコピーボタンにLiquid Glassを適用（試作）。ガラスの視認性を改善（壁紙を鮮やかに、tint 0.65・blur 5px、コピーボタンのガラス描画を修正）。公開版はv6のままです。</li>
+<li><strong>2026-12-08</strong>　v8：計算結果カードとコピーボタンにLiquid Glassを適用。ガラスの視認性を改善（壁紙を鮮やかに、tint 0.65・blur 5px、コピーボタンのガラス描画を修正）。2026-12-09に公開版として採用。</li>
 <li><strong>2026-12-07</strong>　ナビを8項目に整理、スマホで2列グリッド表示に。meta／OGPを追加。</li>
 <li><strong>2026-12-07</strong>　ロゴ＋ナビを追加。Windows XP風ウィンドウ、パステルをアクセントに復活。</li>
 <li><strong>2026-12-07</strong>　読みやすさを改善（白ベース）。マスコット追加、トップへ戻るボタンを設置。</li>
