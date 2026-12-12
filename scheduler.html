@@ -3,58 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d4ed8">
 <title>発売日逆算スケジューラー | DL同人ツール</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-    margin: 0; padding: 16px;
-    background: #f6f4ef; color: #2b2620;
-    line-height: 1.6;
-  }
-  .wrap { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 1.35rem; margin: 4px 0 2px; }
-  .sub { color: #6b6257; font-size: .85rem; margin-bottom: 16px; }
-  .card {
-    background: #fff; border: 1px solid #e3ddd2; border-radius: 12px;
-    padding: 14px 16px; margin-bottom: 14px;
-  }
-  .card h2 { font-size: 1rem; margin: 0 0 10px; border-left: 4px solid #b3543f; padding-left: 8px; }
-  label { display: block; font-size: .85rem; font-weight: 600; margin: 10px 0 4px; }
-  label:first-of-type { margin-top: 0; }
-  input[type="number"], input[type="date"] {
-    width: 100%; padding: 9px 10px; font-size: 1rem;
-    border: 1px solid #c9c2b4; border-radius: 8px; background: #fffdf9;
-  }
-  .row { display: flex; gap: 10px; }
-  .row > div { flex: 1; }
-  .hint { font-size: .78rem; color: #857c6e; margin-top: 2px; }
-  .kari {
-    display: inline-block; background: #f3e3c2; color: #7a5a13;
-    font-size: .7rem; font-weight: 700; border-radius: 4px; padding: 0 5px; margin-left: 4px;
-    vertical-align: middle;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-  th, td { padding: 7px 6px; border-bottom: 1px solid #eee7da; text-align: left; }
-  th { font-size: .78rem; color: #6b6257; }
-  td.num, th.num { text-align: right; white-space: nowrap; }
-  td.date { white-space: nowrap; font-weight: 700; }
-  .big-date {
-    font-size: 1.5rem; font-weight: 800; color: #b3543f; margin: 2px 0;
-  }
-  .verdict { border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
-  .verdict.ok { background: #e7f2e4; border: 1px solid #b9d6b0; }
-  .verdict.ng { background: #fbe9e4; border: 1px solid #efc0b2; }
-  .verdict .title { font-weight: 800; font-size: 1.05rem; }
-  .verdict ul { margin: 6px 0 0; padding-left: 18px; }
-  .howto { font-size: .83rem; color: #4d463c; }
-  .howto li { margin-bottom: 4px; }
-  .note { font-size: .78rem; color: #857c6e; }
-  .err { color: #b3261e; font-size: .85rem; font-weight: 700; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+a { color: #1d4ed8; }
+a:hover { color: #1e3a8a; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+header { padding-bottom: 20px; border-bottom: 3px solid #111; }
+.logo { display: block; width: 280px; max-width: 80%; height: auto; }
+nav { margin-top: 20px; font-size: 15px; }
+nav a { color: #111; text-decoration: none; margin-right: 22px; }
+nav a:hover { text-decoration: underline; }
+h1 { font-size: 24px; line-height: 1.5; margin: 32px 0 8px; }
+.sub { color: #666; font-size: 14px; margin: 0 0 32px; }
+.sub strong { color: #111; }
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 13px; color: #666; }
+footer p { margin: 0 0 8px; }
+footer p:last-child { margin-bottom: 0; }
+#topBtn {
+  position: fixed; right: 14px; bottom: 14px; z-index: 50;
+  background: #fff; border: 1.5px solid #111; color: #111;
+  font-size: 13px; font-weight: bold; padding: 8px 12px; cursor: pointer;
+}
+#topBtn:hover { background: #111; color: #fff; }
+.note { font-size: 13px; color: #666; }
+
+.card { background: #fff; border: 1px solid #e4e4e7; padding: 14px 16px; margin-bottom: 14px; }
+.card h2 { font-size: 16px; margin: 0 0 10px; border-left: 3px solid #111; padding-left: 8px; }
+label { display: block; font-size: 13px; font-weight: bold; margin: 10px 0 4px; }
+label:first-of-type { margin-top: 0; }
+input[type="number"], input[type="date"] {
+  width: 100%; padding: 9px 10px; font-size: 16px;
+  border: 1.5px solid #111; background: #fff;
+}
+.row { display: flex; gap: 10px; }
+.row > div { flex: 1; }
+.hint { font-size: 13px; color: #666; margin-top: 2px; }
+.kari {
+  display: inline-block; background: #fff; color: #111;
+  font-size: 11px; font-weight: bold; border: 1px solid #111; padding: 0 5px; margin-left: 4px;
+  vertical-align: middle;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 7px 6px; border-bottom: 1px solid #e4e4e7; text-align: left; }
+th { font-size: 12px; color: #666; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td.date { white-space: nowrap; font-weight: bold; }
+.big-date { font-size: 24px; font-weight: bold; color: #111; margin: 2px 0; }
+.verdict { border: 1.5px solid #111; padding: 12px 14px; font-size: 14px; }
+.verdict.ok { background: #f4f4f5; }
+.verdict.ng { border-width: 3px; }
+.verdict .title { font-weight: bold; font-size: 16px; }
+.verdict ul { margin: 6px 0 0; padding-left: 18px; }
+.howto { font-size: 13px; color: #111; }
+.howto li { margin-bottom: 4px; }
+.err { color: #111; font-size: 14px; font-weight: bold; }
 </style>
 </head>
 <body>
 <div class="wrap">
+<header>
+<a href="index.html"><img class="logo" src="logo-a-en.png" alt="tyana.blog"></a>
+<nav>
+<a href="index.html">トップへ戻る</a>
+<a href="index.html#tools">ツール一覧</a>
+</nav>
+</header>
   <h1>発売日逆算スケジューラー</h1>
   <p class="sub">総ページ数と作業ペースから、工程ごとの締切と「現実的な発売日」を逆算します。締切がないと延びがちなDL同人制作の、外部締切づくりに。</p>
 
@@ -163,6 +187,11 @@
   </div>
 
   <p class="note">試作版です。数値は入力したペース前提の目安であり、実際の進み具合に合わせて更新してください。</p>
+
+<footer>
+<p>© tyana.blog</p>
+<p>このサイトの計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
+</footer>
 </div>
 
 <script>

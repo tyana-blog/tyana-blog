@@ -8,39 +8,21 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="宣伝文メーカー | ちゃなのホームページ">
 <meta property="og:description" content="X用の宣伝文を自動で作る無料ツール。文字数カウント付き。">
-<meta property="og:image" content="calc-mascot.png">
-<meta name="theme-color" content="#1e40af">
-<link rel="icon" href="calc-mascot.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="stylesheet" href="tools-common.css">
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero">
-<div class="logo-row">
-<div class="logo-mascot"><img src="calc-mascot.png" alt="ちゃなのホームページのマスコット"></div>
-<div>
-<p class="logo">ちゃなのホームページ</p>
-<p class="logo-sub">DL同人作家 ちゃな の個人サイト ✦ 同人ツール</p>
-</div>
-</div>
-<p class="nav-label">✦ フロア案内 ✦</p>
-<nav class="nav" aria-label="サイトナビゲーション">
-<a class="nav-item" href="index.html"><span>トップ</span></a>
-<a class="nav-item" href="calculator.html"><span>手数料・売上計算</span></a>
-<a class="nav-item" href="scheduler.html"><span>発売日逆算</span></a>
-<a class="nav-item" href="ledger.html"><span>売上メモ＆集計</span></a>
-<a class="nav-item" href="market-checker.html"><span>相場チェッカー</span></a>
-<a class="nav-item" href="roadmap.html"><span>1作目ロードマップ</span></a>
-<a class="nav-item" href="newsletter.html"><span>更新通知の登録</span></a>
+<header>
+<a href="index.html"><img class="logo" src="logo-a-en.png" alt="tyana.blog"></a>
+<nav>
+<a href="index.html">トップへ戻る</a>
+<a href="index.html#tools">ツール一覧</a>
 </nav>
-<div class="gradline" aria-hidden="true"></div>
+</header>
 <h1>宣伝文メーカー</h1>
 <p class="sub">作品名・価格・発売日を入れると、<strong>X用の宣伝文</strong>を自動で作ります。文字数カウント付きで、そのままコピーして貼れます。</p>
-</header>
 
 <div class="card">
 <h2><span class="num">1</span>作品の情報</h2>
@@ -87,7 +69,7 @@
 
 <div class="wallpaper">
 <div class="glass">
-<h2>✦ できた宣伝文</h2>
+<h2>できた宣伝文</h2>
 <textarea id="output" readonly rows="8" style="background:rgba(255,255,255,.7)"></textarea>
 <p class="note" id="charCount" style="margin-top:8px">0文字</p>
 <p class="note" id="charWarn"></p>
@@ -106,22 +88,14 @@
 </ul>
 </div>
 
-<footer class="site">
-<p class="stars">✦　✧　✦　✧　✦</p>
-<p>© ちゃなのホームページ ― DL同人作家の個人サイトのツールです。</p>
+<footer>
+<p>© tyana.blog</p>
+<p>このサイトの計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
 </footer>
-<div class="taskbar">
-<span class="tb-start">▶ スタート</span>
-<span class="tb-mid">ちゃなのホームページ ― 宣伝文メーカー</span>
-<span class="tb-clock" id="taskClock">--:--</span>
-</div>
 
 </div>
 
-<button id="topBtn" type="button" aria-label="トップに戻る">
-<img src="calc-mascot.png" alt="">
-<span class="toplabel">▲ TOP</span>
-</button>
+<button id="topBtn" type="button">▲ トップへ戻る</button>
 
 <script>
 const $ = function (id) { return document.getElementById(id);};

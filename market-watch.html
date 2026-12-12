@@ -8,42 +8,24 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="DL同人・相場ウォッチ | ちゃなのホームページ">
 <meta property="og:description" content="毎週のランキング調査から、今週の相場を公開するページ。">
-<meta property="og:image" content="calc-mascot.png">
-<meta name="theme-color" content="#1e40af">
-<link rel="icon" href="calc-mascot.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="stylesheet" href="tools-common.css">
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero">
-<div class="logo-row">
-<div class="logo-mascot"><img src="calc-mascot.png" alt="ちゃなのホームページのマスコット"></div>
-<div>
-<p class="logo">ちゃなのホームページ</p>
-<p class="logo-sub">DL同人作家 ちゃな の個人サイト ✦ 同人ツール</p>
-</div>
-</div>
-<p class="nav-label">✦ フロア案内 ✦</p>
-<nav class="nav" aria-label="サイトナビゲーション">
-<a class="nav-item" href="index.html"><span>トップ</span></a>
-<a class="nav-item" href="calculator.html"><span>手数料・売上計算</span></a>
-<a class="nav-item" href="scheduler.html"><span>発売日逆算</span></a>
-<a class="nav-item" href="ledger.html"><span>売上メモ＆集計</span></a>
-<a class="nav-item" href="market-checker.html"><span>相場チェッカー</span></a>
-<a class="nav-item" href="roadmap.html"><span>1作目ロードマップ</span></a>
-<a class="nav-item" href="newsletter.html"><span>更新通知の登録</span></a>
+<header>
+<a href="index.html"><img class="logo" src="logo-a-en.png" alt="tyana.blog"></a>
+<nav>
+<a href="index.html">トップへ戻る</a>
+<a href="index.html#tools">ツール一覧</a>
 </nav>
-<div class="gradline" aria-hidden="true"></div>
+</header>
 <h1>DL同人・相場ウォッチ</h1>
 <p class="sub">毎週月曜のランキング調査から、<strong>今週の相場</strong>（ページ数・価格・販売本数）を公開するページです。</p>
-</header>
 
 <div class="card">
-<h2>✦ 今週のスナップショット <span class="badge new">2026-12-07時点</span></h2>
+<h2>今週のスナップショット <span class="badge new">2026-12-07時点</span></h2>
 <p class="note">調査日時：2026-12-07 10:04〜10:11 JST。FANZA・DLsiteともブラウザで直接確認。ランキングは週ごとに変わります。ここは「その時点の目安」です。</p>
 </div>
 
@@ -112,22 +94,14 @@
 <p class="note">出典：FANZA同人 総合ランキング（週間）https://www.dmm.co.jp/dc/doujin/-/ranking-all/=/sort=popular/term=weekly/ 、DLsite 同人 マンガ・CGランキング（週間）https://www.dlsite.com/maniax/ranking/week?category=comic&amp;date=30d（2026-12-07 10:04〜10:11 JST確認）。</p>
 </div>
 
-<footer class="site">
-<p class="stars">✦　✧　✦　✧　✦</p>
-<p>© ちゃなのホームページ ― DL同人作家の個人サイトのツールです。</p>
+<footer>
+<p>© tyana.blog</p>
+<p>このサイトの計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
 </footer>
-<div class="taskbar">
-<span class="tb-start">▶ スタート</span>
-<span class="tb-mid">ちゃなのホームページ ― DL同人・相場ウォッチ</span>
-<span class="tb-clock" id="taskClock">--:--</span>
-</div>
 
 </div>
 
-<button id="topBtn" type="button" aria-label="トップに戻る">
-<img src="calc-mascot.png" alt="">
-<span class="toplabel">▲ TOP</span>
-</button>
+<button id="topBtn" type="button">▲ トップへ戻る</button>
 
 <script>
 document.getElementById('topBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });

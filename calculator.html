@@ -22,286 +22,176 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="DL同人 手数料・売上計算 | ちゃなのホームページ">
 <meta property="og:description" content="770円なら手取り440円。目標の手取り額に必要な本数がすぐ分かる、DL同人作家のための無料計算ツール。">
-<meta property="og:image" content="https://tyana-blog.pages.dev/calc-mascot.png">
-<!-- og:image は公開URL（2026-12-12に書き換え済み） -->
-<meta name="theme-color" content="#1e40af">
-<link rel="icon" href="calc-mascot.png">
+<meta name="theme-color" content="#1d4ed8">
 <style>
-* { box-sizing: border-box;}
-html { -webkit-text-size-adjust: 100%;}
+/* tools-common.css — tyana.blog「同人ツール」共通スタイル
+   2026-12-12 シンプル化：トップページ（v7）に合わせてフラット化。
+   白背景・黒に近い文字・システムフォントのみ。青 #1d4ed8 はコンテンツ内リンクだけ。
+   グラデーション・角丸・影・装飾なし。Liquid Glass は廃止。
+*/
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-margin: 0; color: #1e293b; line-height: 1.65;
-background: #f8fafc;
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
 }
-.wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 56px;}
+a { color: #1d4ed8; }
+a:hover { color: #1e3a8a; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
 
-/* ---------- ヘッダー ---------- */
-header.hero { text-align: center; padding: 26px 6px 6px;}
-h1 {
-font-size: 26px; line-height: 1.35; margin: 0;
-color: #1e40af;
-}
-.sub { color: #475569; font-size: 13px; margin: 8px 0 0;}
-.sub strong { color: #0f172a;}
-
-/* ---------- 使い方ガイド ---------- */
-.howto-title { font-size: 12px; letter-spacing: .14em; color: #1e40af; font-weight: bold; text-align: center; margin: 18px 0 8px;}
-.howto {
-display: flex; gap: 8px; margin: 0 0 16px;
-}
-.howto.step {
-flex: 1; background: #fff; border: 1px solid #dbeafe;
-border-radius: 14px; padding: 10px 8px; text-align: center; font-size: 12px; color: #475569;
-}
-.howto.step b { display: block; font-size: 15px; color: #1d4ed8; margin-bottom: 2px;}
-.howto.step.n {
-display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 50%;
-background: #2563eb; color: #fff; font-size: 12px; font-weight: bold;
-margin-bottom: 4px;
-}
+/* ---------- ヘッダー（トップページと共通） ---------- */
+header { padding-bottom: 20px; border-bottom: 3px solid #111; }
+.logo { display: block; width: 280px; max-width: 80%; height: auto; }
+nav { margin-top: 20px; font-size: 15px; }
+nav a { color: #111; text-decoration: none; margin-right: 22px; }
+nav a:hover { text-decoration: underline; }
+h1 { font-size: 24px; line-height: 1.5; margin: 32px 0 8px; }
+.sub { color: #666; font-size: 14px; margin: 0 0 32px; }
+.sub strong { color: #111; }
 
 /* ---------- カード ---------- */
 .card {
-background: #ffffff; border: 1px solid #dbeafe; border-radius: 18px;
-padding: 18px 16px; margin-bottom: 16px;
-box-shadow: 0 4px 16px rgba(30, 64, 175,.08);
+  background: #fff; border: 1px solid #e4e4e7;
+  padding: 18px 16px; margin-bottom: 16px;
 }
-.card h2 { font-size: 15px; margin: 0 0 12px; color: #1e293b;}
-.card h2.num {
-display: inline-block; min-width: 22px; height: 22px; line-height: 22px; text-align: center;
-border-radius: 7px; background: #2563eb; color: #fff;
-font-size: 13px; margin-right: 6px;
+.card h2 { font-size: 16px; margin: 0 0 12px; }
+.card h2 .num {
+  display: inline-block; min-width: 22px; height: 22px; line-height: 22px; text-align: center;
+  background: #111; color: #fff;
+  font-size: 13px; margin-right: 6px;
 }
-.note { font-size: 12px; color: #64748b;}
+.note { font-size: 13px; color: #666; }
 .warn {
-background: #fff8e1; border: 1px solid #ffe082; border-radius: 12px;
-padding: 10px 12px; font-size: 13px; margin-top: 12px;
+  background: #fff; border: 1px solid #111;
+  padding: 10px 12px; font-size: 13px; margin-top: 12px;
 }
-
-/* ---------- セグメント・チップ ---------- */
-.seg { display: flex; gap: 8px; flex-wrap: wrap;}
-.seg button {
-flex: 1; min-width: 140px; padding: 11px 8px; border: 1.5px solid #bfdbfe; border-radius: 12px;
-background: #fff; cursor: pointer; font-size: 14px; color: #1e293b; font-weight: bold;
-transition: transform.08s ease;
-}
-.seg button:active { transform: scale(.98);}
-.seg button.active {
-background: #2563eb; color: #fff; border-color: transparent;
-box-shadow: 0 4px 14px rgba(37, 99, 235,.35);
-}
-label { display: block; font-size: 13px; color: #475569; margin: 14px 0 4px; font-weight: bold;}
-input[type=number] {
-width: 100%; padding: 11px 12px; font-size: 19px; border: 1.5px solid #bfdbfe; border-radius: 12px;
-background: #fff; color: #0f172a; font-variant-numeric: tabular-nums;
-}
-input[type=number]:focus { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb;}
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;}
-.chips button {
-padding: 7px 13px; border: 1.5px solid #bfdbfe; border-radius: 999px; background: #fff;
-cursor: pointer; font-size: 13px; color: #1d4ed8; font-weight: bold;
-}
-.chips button:hover { background: #eff6ff;}
-
-/* ---------- バッジ ---------- */
 .badge {
-display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
-background: #fff3cd; border: 1px solid #e0a800; color: #7a5b00; margin-left: 6px; vertical-align: middle;
+  display: inline-block; font-size: 11px; padding: 2px 8px;
+  background: #fff; border: 1px solid #111; color: #111; margin-left: 6px; vertical-align: middle;
 }
-.badge.ok { background: #e8f5e9; border-color: #4caf50; color: #2e7d32;}
-.badge.new {
-background: #dbeafe; border-color: #2563eb; color: #1e40af;
+.badge.ok, .badge.new { background: #f4f4f5; }
+
+/* ---------- 結果（旧 Liquid Glass の置き換え：フラットな白い枠） ---------- */
+.wallpaper {
+  background: #fff; border: 1px solid #e4e4e7;
+  padding: 18px 16px; margin-bottom: 16px;
 }
+.glass { background: #fff; border: none; padding: 0; }
+.glass h2 { font-size: 16px; margin: 0 0 12px; }
+.glass-btn {
+  margin-top: 12px; width: 100%; padding: 11px; border: none; cursor: pointer;
+  background: #111; color: #fff; font-size: 14px; font-weight: bold;
+}
+
+/* ---------- 入力・セグメント・チップ ---------- */
+.seg { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg button {
+  flex: 1; min-width: 140px; padding: 11px 8px; border: 1.5px solid #111;
+  background: #fff; cursor: pointer; font-size: 14px; color: #111; font-weight: bold;
+}
+.seg button.active { background: #111; color: #fff; }
+label { display: block; font-size: 13px; color: #111; margin: 14px 0 4px; font-weight: bold; }
+input[type=number], input[type=text], input[type=email], input[type=date], textarea, select {
+  width: 100%; padding: 11px 12px; font-size: 16px; border: 1.5px solid #111;
+  background: #fff; color: #111; font-family: inherit;
+}
+input[type=number] { font-size: 19px; font-variant-numeric: tabular-nums; }
+input:focus, textarea:focus, select:focus { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+textarea { resize: vertical; min-height: 96px; line-height: 1.6; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chips button {
+  padding: 7px 13px; border: 1.5px solid #111; background: #fff;
+  cursor: pointer; font-size: 13px; color: #111; font-weight: bold;
+}
+.chips button:hover { background: #f4f4f5; }
+.chips button.active { background: #111; color: #fff; }
 
 /* ---------- 結果 ---------- */
-.result { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;}
-.stat { border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;}
-.stat.k { font-size: 12px; color: #475569; font-weight: bold;}
-.stat.v { font-size: 23px; font-weight: bold; font-variant-numeric: tabular-nums; color: #0f172a;}
-.stat.v small { font-size: 13px; font-weight: normal;}
-.stat.s1 { background: #fff; border-left: 4px solid #2563eb;}
-.stat.s2 { background: #fff; border-left: 4px solid #0ea5e9;}
-.stat.s3 { background: #fff; border-left: 4px solid #f59e0b;}
-.stat.s4 { background: #fff; border-left: 4px solid #22c55e;}
+.result { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.stat { border: 1px solid #e4e4e7; border-left: 3px solid #111; padding: 12px; background: #fff; }
+.stat .k { font-size: 12px; color: #666; font-weight: bold; }
+.stat .v { font-size: 23px; font-weight: bold; font-variant-numeric: tabular-nums; color: #111; }
+.stat .v small { font-size: 13px; font-weight: normal; }
 .stat.wide {
-grid-column: 1 / -1;
-background: #1e40af; border: none;
-color: #fff; text-align: center; padding: 16px 12px;
+  grid-column: 1 / -1;
+  border: 3px solid #111;
+  color: #111; text-align: center; padding: 16px 12px;
 }
-.stat.wide.k { color: #bfdbfe;}
-.stat.wide.v { font-size: 30px; color: #fff;}
-.stat.wide.v small { color: #bfdbfe;}
-.example {
-margin-top: 12px; background: #eff6ff; border: 1px dashed #93c5fd; border-radius: 12px;
-padding: 10px 12px; font-size: 13px; color: #1e293b;
-}
-.example b { color: #1d4ed8;}
+.stat.wide .k { color: #666; }
+.stat.wide .v { font-size: 30px; }
 .copybtn {
-margin-top: 12px; width: 100%; padding: 11px; border: none; border-radius: 12px; cursor: pointer;
-background: #2563eb; color: #fff; font-size: 14px; font-weight: bold;
-box-shadow: 0 4px 14px rgba(37, 99, 235,.30);
-}
-.copybtn:active { transform: scale(.99);}
-
-/* ---------- 比較表 ---------- */
-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums;}
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch;}
-.table-scroll table { min-width: 520px;}
-.table-scroll td { white-space: nowrap;}
-th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 4px; text-align: right;}
-th:first-child, td:first-child { text-align: left;}
-th { color: #64748b; font-size: 12px;}
-tr.hl td { background: #eff6ff; font-weight: bold;}
-tr.hl td:first-child::before { content: "▶ "; color: #2563eb; font-size: 11px;}
-
-/* ---------- 読み方・出典 ---------- */
-.readhow { font-size: 13px; color: #1e293b;}
-.readhow li { margin-bottom: 6px;}
-.readhow li::marker { color: #2563eb;}
-.src { font-size: 12px; color: #64748b;}
-.src a { color: #1d4ed8;}
-footer.site { margin-top: 24px; text-align: center; font-size: 12px; color: #64748b;}
-footer.site.stars { color: #93c5fd; letter-spacing:.3em;}
-
-@media (max-width: 480px) {
-h1 { font-size: 22px;}
-.stat.v { font-size: 20px;}
-.stat.wide.v { font-size: 26px;}
-.howto { flex-direction: column;}
-.howto.step { text-align: left; padding: 8px 12px;}
-.howto.step b { display: inline; margin-left: 4px;}
+  margin-top: 12px; width: 100%; padding: 11px; border: none; cursor: pointer;
+  background: #111; color: #fff; font-size: 14px; font-weight: bold;
 }
 
-/* ---------- マスコット（ウェブコア・ステッカー風） ---------- */
+/* ---------- 表 ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll table { min-width: 520px; }
+.table-scroll td { white-space: nowrap; }
+th, td { border-bottom: 1px solid #e4e4e7; padding: 9px 4px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { color: #666; font-size: 12px; }
+tr.hl td { background: #f4f4f5; font-weight: bold; }
+
+/* ---------- チェックリスト ---------- */
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 12px 4px; border-bottom: 1px solid #e4e4e7; }
+.check:last-child { border-bottom: none; }
+.check input[type=checkbox] { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: #111; cursor: pointer; }
+.check.done .check-title { text-decoration: line-through; color: #666; }
+.check-title { font-weight: bold; font-size: 14px; color: #111; }
+.check-desc { font-size: 13px; color: #666; margin-top: 2px; }
+.check-tip { font-size: 12px; color: #666; margin-top: 4px; }
+.progress { height: 12px; background: #e4e4e7; overflow: hidden; margin: 8px 0 4px; }
+.progress > div { height: 100%; background: #111; }
+
+/* ---------- フッター ---------- */
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 13px; color: #666; }
+footer p { margin: 0 0 8px; }
+footer p:last-child { margin-bottom: 0; }
 #topBtn {
-position: fixed; right: 14px; bottom: 14px; z-index: 50;
-display: flex; flex-direction: column; align-items: center; gap: 3px;
-background: none; border: none; padding: 0; cursor: pointer;
+  position: fixed; right: 14px; bottom: 14px; z-index: 50;
+  background: #fff; border: 1.5px solid #111; color: #111;
+  font-size: 13px; font-weight: bold; padding: 8px 12px; cursor: pointer;
 }
-#topBtn img {
-width: 64px; height: 64px; object-fit: cover; border-radius: 18px;
-border: 3px solid #fff; box-shadow: 0 6px 18px rgba(30, 64, 175,.28); background: #fff;
-transition: transform .18s ease;
-}
-#topBtn:hover img, #topBtn:active img { transform: translateY(-4px) rotate(-3deg);}
-#topBtn .toplabel {
-font-size: 10px; font-weight: bold; color: #1e40af; background: #fff;
-border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 8px;
-box-shadow: 0 2px 8px rgba(30, 64, 175,.15);
-}
-@media (max-width: 480px) {
-#topBtn img { width: 52px; height: 52px;}
-#topBtn { right: 10px; bottom: 10px;}
-}
-
-/* ---------- v3：ロゴ・ナビ（アニメ公式サイト風） ---------- */
-.logo-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;}
-.logo-mascot img {
-width: 60px; height: 60px; object-fit: cover; border-radius: 16px;
-border: 3px solid #fff; box-shadow: 0 4px 12px rgba(30, 64, 175,.18); background: #fff;
-}
-.logo {
-font-size: 30px; font-weight: bold; margin: 0; line-height: 1.25; letter-spacing: .02em;
-background: linear-gradient(100deg, #db2777 15%, #2563eb 85%);
--webkit-background-clip: text; background-clip: text;
-color: transparent; -webkit-text-fill-color: transparent;
-}
-.logo-sub { font-size: 12px; color: #64748b; margin: 3px 0 0;}
-.nav-label { font-size: 11px; letter-spacing: .2em; color: #2563eb; text-align: center; margin: 14px 0 0; font-weight: bold;}
-.nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: stretch; margin: 16px 0 10px;}
-.nav-item {
-display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-padding: 7px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; line-height: 1.35;
-background: #fff; border: 1.5px solid #bfdbfe; color: #1d4ed8; text-decoration: none; cursor: pointer;
-}
-.nav-item.active { background: #2563eb; color: #fff; border-color: transparent;}
-.nav-item.soon { color: #64748b; background: #f8fafc; border-style: dashed; cursor: default;}
-.nav-item.soon em {
-font-style: normal; font-size: 9px; background: #fff3cd; border: 1px solid #e0a800;
-color: #7a5b00; border-radius: 999px; padding: 1px 6px; margin-top: 2px;
-}
-.nav-item:not(.soon):hover {
-background: linear-gradient(100deg, #fde68a, #fbcfe8, #dbeafe); color: #1e40af;
-}
-.gradline {
-height: 4px; border-radius: 999px; margin: 4px 0 10px;
-background: linear-gradient(90deg, #a78bfa, #f472b6, #60a5fa, #5eead4);
-}
-
-/* ---------- v3：レトロウィンドウ（Windows XP 風） ---------- */
-.window {
-background: #fff; border: 1.5px solid #93c5fd; border-radius: 14px; overflow: hidden;
-margin-bottom: 16px; box-shadow: 0 8px 24px rgba(30, 64, 175,.12);
-}
-.titlebar {
-display: flex; align-items: center; justify-content: space-between; gap: 8px;
-padding: 8px 12px; color: #fff; font-size: 13px; font-weight: bold;
-background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 55%, #1e40af 100%);
-}
-.tb-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-.tb-btns { display: flex; gap: 6px; flex: none;}
-.tb-btn {
-display: inline-flex; align-items: center; justify-content: center;
-width: 22px; height: 20px; border-radius: 5px; font-size: 11px; line-height: 1;
-background: linear-gradient(180deg, #60a5fa, #2563eb); border: 1px solid #bfdbfe; color: #fff;
-}
-.window-body { padding: 16px 14px 6px;}
-.window-body .card { margin-bottom: 14px;}
-.window-body .card:last-child { margin-bottom: 10px;}
-
-/* ---------- v3：タスクバー風フッター ---------- */
-.taskbar {
-display: flex; align-items: center; gap: 10px;
-margin: 18px -16px 0; padding: 7px 12px; color: #fff; font-size: 12px;
-background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 60%, #1e40af 100%);
-border-top: 1px solid #93c5fd;
-}
-.tb-start {
-font-weight: bold; background: rgba(255,255,255,.18);
-border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
-}
-.tb-mid { flex: 1; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: .92;}
-.tb-clock {
-font-variant-numeric: tabular-nums; background: rgba(0,0,0,.18);
-border-radius: 6px; padding: 2px 8px; font-family: ui-monospace, "Courier New", monospace;
-}
-
-/* ---------- v3：ステッカー風の飾り（ドリームコア） ---------- */
-.card { position: relative;}
-.sticker {
-display: inline-flex; align-items: center; justify-content: center;
-background: #fff; border: 2px solid #fff; border-radius: 16px;
-box-shadow: 0 3px 10px rgba(30, 64, 175,.20); padding: 4px;
-}
-.sticker svg { display: block;}
-.sticker.fruit { position: absolute; top: -16px; right: 14px; transform: rotate(-8deg); width: 44px; height: 44px;}
-
-/* ---------- v3：もこっとホバー（弾む感じ） ---------- */
-.seg button, .chips button, .copybtn, .nav-item, #topBtn img {
-transition: transform .18s cubic-bezier(.34,1.56,.64,1), background-color .15s ease, box-shadow .18s ease;
-}
-.seg button:hover, .chips button:hover { transform: scale(1.06);}
-.copybtn:hover { transform: scale(1.03);}
-.nav-item:not(.soon):hover { transform: scale(1.07) rotate(-1deg);}
-#topBtn:hover img, #topBtn:active img { transform: translateY(-4px) rotate(-3deg) scale(1.08);}
-@media (prefers-reduced-motion: reduce) {
-.seg button, .chips button, .copybtn, .nav-item, #topBtn img { transition: none;}
-}
+#topBtn:hover { background: #111; color: #fff; }
 
 @media (max-width: 480px) {
-.logo { font-size: 24px;}
-.logo-mascot img { width: 48px; height: 48px;}
-.titlebar { font-size: 12px;}
-.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px;}
-.nav-item { width: 100%;}
+  h1 { font-size: 22px; }
+  .stat .v { font-size: 20px; }
+  .stat.wide .v { font-size: 26px; }
+  #topBtn { right: 10px; bottom: 10px; }
 }
 
-/* ---------- v8：注記バー ---------- */
-.v8note { background: #eff6ff; border: 1px dashed #93c5fd; border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #1e293b; text-align: center; margin: 0 0 16px;}
-/* v8修正：v6 の `* { box-sizing: border-box }` はレイヤーなしのため、Tailwind の .box-content（レイヤー付き）に勝ってしまう。
-   コピーボタンのラベル箱だけ content-box に戻す（これがないとラベル末尾が切れる）。 */
-#glass-result-root .box-content { box-sizing: content-box; }
+/* ---------- 計算機固有（あそびかた・読み方・出典） ---------- */
+.howto-title { font-size: 15px; font-weight: bold; margin: 24px 0 8px; }
+.howto { display: flex; gap: 8px; margin: 0 0 16px; }
+.howto .step { flex: 1; background: #fff; border: 1px solid #e4e4e7; padding: 10px 8px; text-align: center; font-size: 12px; color: #666; }
+.howto .step b { display: block; font-size: 15px; color: #111; margin-bottom: 2px; }
+.howto .step .n {
+  display: inline-block; width: 20px; height: 20px; line-height: 20px;
+  background: #111; color: #fff; font-size: 12px; font-weight: bold;
+  margin-bottom: 4px;
+}
+.readhow { font-size: 13px; color: #111; }
+.readhow li { margin-bottom: 6px; }
+.readhow li::marker { color: #111; }
+.src { font-size: 12px; color: #666; }
+.example {
+  margin-top: 12px; background: #fff; border: 1px solid #e4e4e7;
+  padding: 10px 12px; font-size: 13px; color: #111;
+}
+.example b { color: #111; }
+
+@media (max-width: 480px) {
+  .howto { flex-direction: column; }
+  .howto .step { text-align: left; padding: 8px 12px; }
+  .howto .step b { display: inline; margin-left: 4px; }
+}
 </style>
 <style>
 /* Tailwind CSS v4（preflight なし）— ガラス用。v6 の見た目を保つためリセットは入れていません */
@@ -1225,48 +1115,38 @@ body {
     }
   }
 }
+
+/* ---- 2026-12-12 シンプル化：React描画の Liquid Glass をフラット化（上書き） ---- */
+body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif !important; }
+.wallpaper { background: #fff !important; border: 1px solid #e4e4e7 !important; border-radius: 0 !important; box-shadow: none !important; }
+.wallpaper > span[aria-hidden="true"] { display: none !important; }
+[data-glass-host] { background: #fff !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+[data-glass-host] > span[aria-hidden="true"] { box-shadow: none !important; }
+#glass-result-root h2 > span:first-child { background: #111 !important; border-radius: 0 !important; }
+#copyBtn { background: #111 !important; border-radius: 0 !important; box-shadow: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero">
-<div class="logo-row">
-<div class="logo-mascot"><img src="calc-mascot.png" alt="ちゃなのホームページのマスコット"></div>
-<div>
-<p class="logo">ちゃなのホームページ</p>
-<p class="logo-sub">DL同人作家 ちゃな の個人サイト ✦ 計算ツール</p>
-</div>
-</div>
-<p class="nav-label">✦ フロア案内 ✦</p>
-<nav class="nav" aria-label="サイトナビゲーション">
-<span class="nav-item soon"><span>同人販売ページ</span><em>準備中</em></span>
-<a class="nav-item active" href="#calculator"><span>計算ツール</span></a>
-<span class="nav-item soon"><span>ブログ</span><em>準備中</em></span>
-<a class="nav-item" href="https://ci-en.dlsite.com/creator/42429" target="_blank" rel="noopener"><span>Ci-en ↗</span></a>
-<span class="nav-item soon"><span>FANZA</span><em>準備中</em></span>
-<a class="nav-item" href="#howto-read"><span>使い方・FAQ</span></a>
-<a class="nav-item" href="#updates"><span>お知らせ</span></a>
-<span class="nav-item soon"><span>作者について</span><em>準備中</em></span>
+<header>
+<a href="index.html"><img class="logo" src="logo-a-en.png" alt="tyana.blog"></a>
+<nav>
+<a href="index.html">トップへ戻る</a>
+<a href="index.html#tools">ツール一覧</a>
 </nav>
-<div class="gradline" aria-hidden="true"></div>
+</header>
 <h1>DL同人 手数料・売上計算</h1>
 <p class="sub">FANZA同人／DLsiteの販売価格から、<strong>1本あたりの手取り</strong>と<strong>目標達成に必要な本数</strong>がすぐ分かる計算機。価格はすべて税込。無料・登録不要です。</p>
-</header>
 
-<p class="v8note">✦ 計算結果カードとコピーボタンにLiquid Glassを適用しています。</p>
-
-<p class="howto-title">✦ あそびかた</p>
+<p class="howto-title">あそびかた</p>
 <div class="howto" aria-label="使い方">
 <div class="step"><span class="n">1</span><b>価格を入れる</b><br>売りたい値段を選ぶだけ</div>
 <div class="step"><span class="n">2</span><b>目標を入れる</b><br>手取りでいくら欲しいか</div>
 <div class="step"><span class="n">3</span><b>本数が見える</b><br>あと何本売ればいいか</div>
 </div>
 
-<div class="window" id="calculator">
-<div class="titlebar"><span class="tb-title">✦ DL同人 手数料・売上計算 — calculator</span><span class="tb-btns" aria-hidden="true"><span class="tb-btn">＿</span><span class="tb-btn">▢</span><span class="tb-btn">×</span></span></div>
-<div class="window-body">
-<div class="card">
+<div class="card" id="calculator">
 <h2><span class="num">1</span>プラットフォームとインボイス区分</h2>
 <div class="seg" id="platformSeg">
 <button data-platform="fanza" class="active">FANZA同人</button>
@@ -1362,12 +1242,9 @@ body {
 </div>
 <p class="note">目標手取り額は「2.」の入力値を使います。本数は切り上げです。▶ の行が、いま入力中の価格です。</p>
 </div>
-</div>
-</div>
 
 <div class="card" id="howto-read">
-<h2>✦ 数字の読み方</h2>
-<div class="sticker fruit" aria-hidden="true" title="夢のフルーツステッカー"><svg width="34" height="34" viewBox="0 0 64 64"><path d="M33 22c-9-7-24-1-24 15 0 13 11 23 23 23s23-10 23-23c0-16-13-22-22-15z" fill="#fda4af"/><path d="M33 21c1-7 7-11 13-10-1 6-6 11-13 10z" fill="#86efac"/><path d="M33 22c-2 6-2 12 0 18" stroke="#fb7185" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+<h2>数字の読み方</h2>
 <ul class="readhow">
 <li><strong>手取り（卸価格）</strong>＝作家に入る1本あたりの金額。販売価格から販売手数料を引いたものです。売上そのものではありません。</li>
 <li><strong>手取り率</strong>＝手取り ÷ 販売価格。価格によって変わります（例：1,100円で60%、770円で約57%）。一律の％ではありません。</li>
@@ -1395,8 +1272,9 @@ FANZA同人公式「販売について」<br>
 </div>
 
 <div class="card" id="updates">
-<h2>✦ 更新履歴</h2>
+<h2>更新履歴</h2>
 <ul class="note" style="list-style:none; padding-left:0;">
+<li><strong>2026-12-12</strong>　トップページのシンプル化に合わせて、見た目をフラットでシンプルなデザインに変更。Liquid Glassと装飾を廃止。機能は変更なし。</li>
 <li><strong>2026-12-08</strong>　v8：計算結果カードとコピーボタンにLiquid Glassを適用。ガラスの視認性を改善（壁紙を鮮やかに、tint 0.65・blur 5px、コピーボタンのガラス描画を修正）。2026-12-09に公開版として採用。</li>
 <li><strong>2026-12-07</strong>　ナビを8項目に整理、スマホで2列グリッド表示に。meta／OGPを追加。</li>
 <li><strong>2026-12-07</strong>　ロゴ＋ナビを追加。Windows XP風ウィンドウ、パステルをアクセントに復活。</li>
@@ -1406,23 +1284,14 @@ FANZA同人公式「販売について」<br>
 </ul>
 </div>
 
-<footer class="site">
-<p class="stars">✦　✧　✦　✧　✦</p>
-<p>© ちゃなのホームページ ― DL同人作家の個人サイトのツールです。</p>
-<p>この計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
+<footer>
+<p>© tyana.blog</p>
+<p>このサイトの計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
 </footer>
-<div class="taskbar">
-<span class="tb-start">▶ スタート</span>
-<span class="tb-mid">ちゃなのホームページ ― 計算ツール</span>
-<span class="tb-clock" id="taskClock">--:--</span>
-</div>
 
 </div>
 
-<button id="topBtn" type="button" aria-label="トップに戻る">
-<img src="calc-mascot.png" alt="">
-<span class="toplabel">▲ TOP</span>
-</button>
+<button id="topBtn" type="button">▲ トップへ戻る</button>
 
 <script>
 /* React 19 アイランド（結果カード＋コピーボタン）。flushSync で同期描画し、calc() の前に #netPer 等を用意する */

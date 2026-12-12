@@ -8,39 +8,21 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="価格帯・ページ数の相場チェッカー | ちゃなのホームページ">
 <meta property="og:description" content="ページ数と価格から、相場帯の位置と1本あたりの手取りが分かるDL同人作家のための無料ツール。">
-<meta property="og:image" content="calc-mascot.png">
-<meta name="theme-color" content="#1e40af">
-<link rel="icon" href="calc-mascot.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="stylesheet" href="tools-common.css">
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero">
-<div class="logo-row">
-<div class="logo-mascot"><img src="calc-mascot.png" alt="ちゃなのホームページのマスコット"></div>
-<div>
-<p class="logo">ちゃなのホームページ</p>
-<p class="logo-sub">DL同人作家 ちゃな の個人サイト ✦ 同人ツール</p>
-</div>
-</div>
-<p class="nav-label">✦ フロア案内 ✦</p>
-<nav class="nav" aria-label="サイトナビゲーション">
-<a class="nav-item" href="index.html"><span>トップ</span></a>
-<a class="nav-item" href="calculator.html"><span>手数料・売上計算</span></a>
-<a class="nav-item" href="scheduler.html"><span>発売日逆算</span></a>
-<a class="nav-item" href="ledger.html"><span>売上メモ＆集計</span></a>
-<a class="nav-item active" href="market-checker.html"><span>相場チェッカー</span></a>
-<a class="nav-item" href="roadmap.html"><span>1作目ロードマップ</span></a>
-<a class="nav-item" href="newsletter.html"><span>更新通知の登録</span></a>
+<header>
+<a href="index.html"><img class="logo" src="logo-a-en.png" alt="tyana.blog"></a>
+<nav>
+<a href="index.html">トップへ戻る</a>
+<a href="index.html#tools">ツール一覧</a>
 </nav>
-<div class="gradline" aria-hidden="true"></div>
+</header>
 <h1>価格帯・ページ数の相場チェッカー</h1>
 <p class="sub">ページ数と価格を入れると、<strong>ランキング帯のどこに位置するか</strong>と、<strong>1本あたりの手取り</strong>が分かります。価格そのものの決め方の不安を解くツールです。</p>
-</header>
 
 <div class="card">
 <h2><span class="num">1</span>ページ数と販売価格</h2>
@@ -81,7 +63,7 @@
 
 <div class="wallpaper">
 <div class="glass">
-<h2>✦ 相場チェックの結果</h2>
+<h2>相場チェックの結果</h2>
 <div class="result">
 <div class="stat s1"><div class="k">1本あたり手取り</div><div class="v" id="netPer">—</div></div>
 <div class="stat s2"><div class="k">手取り率</div><div class="v" id="netRate">—</div></div>
@@ -127,23 +109,14 @@
 <p class="note">出典（2026-12-07確認）：週次ランキング調査スナップショット（FANZA同人 総合ランキング週間、DLsite 同人 マンガ・CGランキング週間）。手数料表の出典：DLsite公式「サークル向けFAQ」・FANZA同人公式「販売について」（2026-12-06確認）。</p>
 </div>
 
-<footer class="site">
-<p class="stars">✦　✧　✦　✧　✦</p>
-<p>© ちゃなのホームページ ― DL同人作家の個人サイトのツールです。</p>
-<p>この計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
+<footer>
+<p>© tyana.blog</p>
+<p>このサイトの計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
 </footer>
-<div class="taskbar">
-<span class="tb-start">▶ スタート</span>
-<span class="tb-mid">ちゃなのホームページ ― 相場チェッカー</span>
-<span class="tb-clock" id="taskClock">--:--</span>
-</div>
 
 </div>
 
-<button id="topBtn" type="button" aria-label="トップに戻る">
-<img src="calc-mascot.png" alt="">
-<span class="toplabel">▲ TOP</span>
-</button>
+<button id="topBtn" type="button">▲ トップへ戻る</button>
 
 <script>
 // 公式の卸価格表（税込・2026-12-06確認）。[販売価格, 卸価格]。計算サイトv8と同一の表。

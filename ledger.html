@@ -3,53 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d4ed8">
 <title>DL同人 売上メモ＆集計ツール（試作）</title>
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; margin: 0; background: #f6f6f4; color: #222; line-height: 1.6; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  .sub { color: #666; font-size: 13px; margin: 0 0 20px; }
-  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
-  .card h2 { font-size: 15px; margin: 0 0 12px; }
-  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #fff3cd; border: 1px solid #e0a800; color: #7a5b00; margin-left: 6px; vertical-align: middle; }
-  .badge.ok { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
-  label { display: block; font-size: 13px; color: #555; margin: 12px 0 4px; }
-  input[type=month], input[type=text], input[type=number], select { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
-  @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
-  button.primary { width: 100%; margin-top: 16px; padding: 12px; border: none; border-radius: 8px; background: #1a73e8; color: #fff; font-size: 15px; cursor: pointer; }
-  button.primary:active { opacity: .85; }
-  button.sub-btn { padding: 8px 14px; border: 1px solid #bbb; border-radius: 8px; background: #fff; cursor: pointer; font-size: 13px; }
-  .result { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-  .stat { background: #f0f4ff; border-radius: 8px; padding: 12px; }
-  .stat .k { font-size: 12px; color: #555; }
-  .stat .v { font-size: 22px; font-weight: bold; }
-  .stat .v small { font-size: 13px; font-weight: normal; }
-  .stat.green { background: #e8f5e9; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { border-bottom: 1px solid #eee; padding: 8px 4px; text-align: right; }
-  th:first-child, td:first-child { text-align: left; }
-  th { color: #555; font-size: 12px; }
-  tr.total td { font-weight: bold; background: #f7f9ff; }
-  .note { font-size: 12px; color: #666; }
-  .privacy { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
-  .warn { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 12px; }
-  .rec { border-bottom: 1px solid #eee; padding: 10px 0; }
-  .rec:last-child { border-bottom: none; }
-  .rec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .rec-title { font-weight: bold; font-size: 14px; }
-  .rec-nums { font-size: 13px; color: #333; margin-top: 2px; }
-  .rec-memo { font-size: 12px; color: #666; margin-top: 2px; white-space: pre-wrap; }
-  .del { border: 1px solid #e0a0a0; color: #b3261e; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
-  .empty { color: #888; font-size: 13px; padding: 8px 0; }
-  .row-flex { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
-  .row-flex .grow { flex: 1; min-width: 140px; }
-  .src { font-size: 12px; color: #666; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+a { color: #1d4ed8; }
+a:hover { color: #1e3a8a; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+header { padding-bottom: 20px; border-bottom: 3px solid #111; }
+.logo { display: block; width: 280px; max-width: 80%; height: auto; }
+nav { margin-top: 20px; font-size: 15px; }
+nav a { color: #111; text-decoration: none; margin-right: 22px; }
+nav a:hover { text-decoration: underline; }
+h1 { font-size: 24px; line-height: 1.5; margin: 32px 0 8px; }
+.sub { color: #666; font-size: 14px; margin: 0 0 32px; }
+.sub strong { color: #111; }
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 13px; color: #666; }
+footer p { margin: 0 0 8px; }
+footer p:last-child { margin-bottom: 0; }
+#topBtn {
+  position: fixed; right: 14px; bottom: 14px; z-index: 50;
+  background: #fff; border: 1.5px solid #111; color: #111;
+  font-size: 13px; font-weight: bold; padding: 8px 12px; cursor: pointer;
+}
+#topBtn:hover { background: #111; color: #fff; }
+.note { font-size: 13px; color: #666; }
+
+.card { background: #fff; border: 1px solid #e4e4e7; padding: 16px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; margin: 0 0 12px; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; background: #fff; border: 1px solid #111; color: #111; margin-left: 6px; vertical-align: middle; }
+.badge.ok { background: #f4f4f5; }
+label { display: block; font-size: 13px; color: #111; margin: 12px 0 4px; font-weight: bold; }
+input[type=month], input[type=text], input[type=number], select { width: 100%; padding: 10px; font-size: 16px; border: 1.5px solid #111; background: #fff; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+button.primary { width: 100%; margin-top: 16px; padding: 12px; border: none; background: #111; color: #fff; font-size: 15px; cursor: pointer; }
+button.primary:active { opacity: .85; }
+button.sub-btn { padding: 8px 14px; border: 1px solid #111; background: #fff; cursor: pointer; font-size: 13px; }
+.result { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.stat { background: #fff; border: 1px solid #e4e4e7; border-left: 3px solid #111; padding: 12px; }
+.stat .k { font-size: 12px; color: #666; font-weight: bold; }
+.stat .v { font-size: 22px; font-weight: bold; color: #111; }
+.stat .v small { font-size: 13px; font-weight: normal; }
+.stat.green { background: #f4f4f5; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { border-bottom: 1px solid #e4e4e7; padding: 8px 4px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { color: #666; font-size: 12px; }
+tr.total td { font-weight: bold; background: #f4f4f5; }
+.privacy { background: #fff; border: 1px solid #111; padding: 10px 12px; font-size: 13px; }
+.warn { background: #fff; border: 1px solid #111; padding: 10px 12px; font-size: 13px; margin-top: 12px; }
+.rec { border-bottom: 1px solid #e4e4e7; padding: 10px 0; }
+.rec:last-child { border-bottom: none; }
+.rec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.rec-title { font-weight: bold; font-size: 14px; }
+.rec-nums { font-size: 13px; color: #111; margin-top: 2px; }
+.rec-memo { font-size: 12px; color: #666; margin-top: 2px; white-space: pre-wrap; }
+.del { border: 1px solid #111; color: #111; background: #fff; padding: 4px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+.empty { color: #666; font-size: 13px; padding: 8px 0; }
+.row-flex { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.row-flex .grow { flex: 1; min-width: 140px; }
+.src { font-size: 12px; color: #666; }
 </style>
 </head>
 <body>
 <div class="wrap">
+<header>
+<a href="index.html"><img class="logo" src="logo-a-en.png" alt="tyana.blog"></a>
+<nav>
+<a href="index.html">トップへ戻る</a>
+<a href="index.html#tools">ツール一覧</a>
+</nav>
+</header>
   <h1>DL同人 売上メモ＆集計 <span class="badge ok">試作</span></h1>
   <p class="sub">FANZA同人／DLsiteなどの月ごとの売上を記録して集計する、個人用のメモツールです。確定申告のときに「その年の手取りと源泉徴収の合計」がすぐ出せます。</p>
 
@@ -134,12 +168,17 @@
     <div id="recList"></div>
     <div class="row-flex" style="margin-top:14px">
       <button class="sub-btn" id="csvBtn">CSVで書き出す</button>
-      <button class="sub-btn" id="clearBtn" style="border-color:#e0a0a0;color:#b3261e">全データを削除</button>
+      <button class="sub-btn" id="clearBtn">全データを削除</button>
     </div>
     <p class="note">CSVはExcelなどの表計算ソフトで開けます（UTF-8、BOMつき）。</p>
   </div>
 
   <p class="src">支払い条件の出典：DLsite公式「サークル向けFAQ」／FANZA同人公式「販売について」（2026-12-06確認）。このツールは試作版です。</p>
+
+<footer>
+<p>© tyana.blog</p>
+<p>このサイトの計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
+</footer>
 </div>
 
 <script>
