@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宣伝文メーカー | ちゃなのホームページ</title>
+<meta name="description" content="作品名・価格・発売日を入れると、X用の宣伝文を自動で作る無料ツール。文字数カウント付きで、そのままコピーして貼れます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="宣伝文メーカー | ちゃなのホームページ">
+<meta property="og:description" content="X用の宣伝文を自動で作る無料ツール。文字数カウント付き。">
+<meta property="og:image" content="calc-mascot.png">
+<meta name="theme-color" content="#1e40af">
+<link rel="icon" href="calc-mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools-common.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<div class="logo-row">
+<div class="logo-mascot"><img src="calc-mascot.png" alt="ちゃなのホームページのマスコット"></div>
+<div>
+<p class="logo">ちゃなのホームページ</p>
+<p class="logo-sub">DL同人作家 ちゃな の個人サイト ✦ 同人ツール</p>
+</div>
+</div>
+<p class="nav-label">✦ フロア案内 ✦</p>
+<nav class="nav" aria-label="サイトナビゲーション">
+<a class="nav-item" href="index.html"><span>トップ</span></a>
+<a class="nav-item" href="calculator.html"><span>手数料・売上計算</span></a>
+<a class="nav-item" href="scheduler.html"><span>発売日逆算</span></a>
+<a class="nav-item" href="ledger.html"><span>売上メモ＆集計</span></a>
+<a class="nav-item" href="market-checker.html"><span>相場チェッカー</span></a>
+<a class="nav-item" href="roadmap.html"><span>1作目ロードマップ</span></a>
+<a class="nav-item" href="newsletter.html"><span>更新通知の登録</span></a>
+</nav>
+<div class="gradline" aria-hidden="true"></div>
+<h1>宣伝文メーカー</h1>
+<p class="sub">作品名・価格・発売日を入れると、<strong>X用の宣伝文</strong>を自動で作ります。文字数カウント付きで、そのままコピーして貼れます。</p>
+</header>
+
+<div class="card">
+<h2><span class="num">1</span>作品の情報</h2>
+<label for="title">作品名</label>
+<input type="text" id="title" placeholder="例：有名漫画家を騙るおっさんに食われる女の子の話" value="">
+<label for="pages">ページ数（ページ）</label>
+<input type="number" id="pages" value="45" min="1" step="1">
+<label for="price">販売価格（税込・円）</label>
+<input type="number" id="price" value="770" min="0" step="1">
+<label for="releaseDate">発売日</label>
+<input type="date" id="releaseDate" value="2027-02-28">
+<label for="platform">販売サイト</label>
+<select id="platform">
+<option value="FANZA同人／DLsite">FANZA同人／DLsite</option>
+<option value="FANZA同人">FANZA同人</option>
+<option value="DLsite">DLsite</option>
+</select>
+<label>セールスポイント（複数選択可）</label>
+<div class="chips" id="pointChips">
+<button data-point="新作" type="button">新作</button>
+<button data-point="セール中" type="button">セール中</button>
+<button data-point="描き下ろし" type="button">描き下ろし</button>
+<button data-point="シリーズ最新作" type="button">シリーズ最新作</button>
+<button data-point="総集編" type="button">総集編</button>
+<button data-point="初DL同人" type="button">初DL同人</button>
+</div>
+<label for="appeal">ひとことアピール（任意）</label>
+<input type="text" id="appeal" placeholder="例：カラオケでの正体判明が山場です" value="">
+<label for="link">販売ページのURL（任意）</label>
+<input type="text" id="link" placeholder="https://…" value="">
+<label for="hashtags">ハッシュタグ（任意・スペース区切り）</label>
+<input type="text" id="hashtags" placeholder="例：#DL同人 #オリジナル" value="#DL同人">
+</div>
+
+<div class="card">
+<h2><span class="num">2</span>宣伝文のパターン</h2>
+<div class="seg" id="templateSeg">
+<button data-template="release" class="active">発売告知</button>
+<button data-template="sale">セール告知</button>
+<button data-template="countdown">発売カウントダウン</button>
+</div>
+<p class="note" id="templateDesc">発売日に向けた、基本の告知文です。</p>
+</div>
+
+<div class="wallpaper">
+<div class="glass">
+<h2>✦ できた宣伝文</h2>
+<textarea id="output" readonly rows="8" style="background:rgba(255,255,255,.7)"></textarea>
+<p class="note" id="charCount" style="margin-top:8px">0文字</p>
+<p class="note" id="charWarn"></p>
+<button class="glass-btn" id="copyBtn" type="button">宣伝文をコピーする</button>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="num">3</span>宣伝のコツ</h2>
+<ul class="note">
+<li>宣伝文は「何の作品か・いくらか・どこで買えるか」の3点を入れるのが基本です。このツールはその3点を自動で入れます。</li>
+<li>Xの投稿は280文字までです。長すぎる場合は、ひとことアピールやハッシュタグを減らしてください。</li>
+<li>発売日が近づいたら、カウントダウンパターンで「あと○日」を入れるのがおすすめです（日数は発売日から自動で計算します）。</li>
+<li>サンプル画像があると、宣伝文だけの投稿より目に留まりやすくなります。画像は別途ご用意ください。</li>
+<li>宣伝のたびにサイトに来る理由を作るため、販売ページのURLと一緒に<a href="index.html">ちゃなのホームページ</a>のリンクを入れるのもおすすめです。</li>
+</ul>
+</div>
+
+<footer class="site">
+<p class="stars">✦　✧　✦　✧　✦</p>
+<p>© ちゃなのホームページ ― DL同人作家の個人サイトのツールです。</p>
+</footer>
+<div class="taskbar">
+<span class="tb-start">▶ スタート</span>
+<span class="tb-mid">ちゃなのホームページ ― 宣伝文メーカー</span>
+<span class="tb-clock" id="taskClock">--:--</span>
+</div>
+
+</div>
+
+<button id="topBtn" type="button" aria-label="トップに戻る">
+<img src="calc-mascot.png" alt="">
+<span class="toplabel">▲ TOP</span>
+</button>
+
+<script>
+const $ = function (id) { return document.getElementById(id);};
+let template = 'release';
+const selectedPoints = new Set();
+
+const DESCS = {
+release: '発売日に向けた、基本の告知文です。',
+sale: '割引・セール中の告知文です。',
+countdown: '発売までの日数を入れたカウントダウン文です。'
+};
+
+function fmtDate(iso) {
+if (!iso) return '';
+const parts = iso.split('-');
+if (parts.length!== 3) return iso;
+return parts[0] + '年' + parseInt(parts[1], 10) + '月' + parseInt(parts[2], 10) + '日';
+}
+function daysUntil(iso) {
+if (!iso) return null;
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const parts = iso.split('-').map(Number);
+const target = new Date(parts[0], parts[1] - 1, parts[2]);
+return Math.round((target - today) / 86400000);
+}
+
+function generate() {
+const title = $('title').value.trim() || '';
+const pages = $('pages').value || '';
+const price = $('price').value? Number($('price').value).toLocaleString('ja-JP') + '円': '';
+const date = fmtDate($('releaseDate').value);
+const platform = $('platform').value;
+const appeal = $('appeal').value.trim();
+const link = $('link').value.trim();
+const tags = $('hashtags').value.trim();
+const points = Array.from(selectedPoints);
+const pointStr = points.length? '': '';
+const spec = [pages? pages + 'P': '', price].filter(Boolean).join('・');
+const days = daysUntil($('releaseDate').value);
+
+let lines = [];
+if (template === 'release') {
+lines.push('');
+lines.push('『' + title + '』' + (pointStr? ' ' + pointStr: ''));
+if (spec) lines.push(spec + '／' + platform);
+if (date) lines.push(date + '発売！');
+if (appeal) lines.push(appeal);
+if (link) lines.push(link);
+} else if (template === 'sale') {
+lines.push('');
+lines.push('『' + title + '』' + (pointStr? ' ' + pointStr: ''));
+if (spec) lines.push(spec + '／' + platform);
+if (appeal) lines.push(appeal);
+lines.push('この機会にぜひ！');
+if (link) lines.push(link);
+} else {
+lines.push('');
+lines.push('『' + title + '』' + (pointStr? ' ' + pointStr: ''));
+if (spec) lines.push(spec + '／' + platform);
+if (date) lines.push(date + '発売予定！');
+if (appeal) lines.push(appeal);
+if (link) lines.push(link);
+}
+if (tags) lines.push(tags);
+const text = lines.join('\n');
+$('output').value = text;
+const len = Array.from(text).length;
+$('charCount').textContent = len + '文字（Xの上限は280文字）';
+$('charWarn').textContent = len > 280
+? '※ 280文字を超えています。ひとことアピールやハッシュタグを減らしてください。'
+: '';
+$('templateDesc').textContent = DESCS[template];
+}
+
+$('templateSeg').addEventListener('click', function (e) {
+const b = e.target.closest('button'); if (!b) return;
+template = b.dataset.template;
+document.querySelectorAll('#templateSeg button').forEach(function (x) { x.classList.toggle('active', x === b);});
+generate();
+});
+$('pointChips').addEventListener('click', function (e) {
+const b = e.target.closest('button'); if (!b) return;
+const p = b.dataset.point;
+if (selectedPoints.has(p)) { selectedPoints.delete(p); b.classList.remove('active');}
+else { selectedPoints.add(p); b.classList.add('active');}
+generate();
+});
+['title', 'pages', 'price', 'releaseDate', 'platform', 'appeal', 'link', 'hashtags'].forEach(function (id) {
+$(id).addEventListener('input', generate);
+$(id).addEventListener('change', generate);
+});
+
+$('copyBtn').addEventListener('click', function () {
+const text = $('output').value;
+const done = function () { $('copyBtn').textContent = 'コピーしました ✓'; setTimeout(function () { $('copyBtn').textContent = '宣伝文をコピーする';}, 2000);};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done();});
+} else { fallbackCopy(text); done();}
+function fallbackCopy(t) {
+const ta = document.createElement('textarea');
+ta.value = t; document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy');} catch (e) {}
+document.body.removeChild(ta);
+}
+});
+
+document.getElementById('topBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth'});});
+(function () {
+var el = document.getElementById('taskClock');
+if (!el) return;
+function tick() { var d = new Date(); el.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);}
+tick(); setInterval(tick, 30000);
+})();
+generate();
+</script>
+</body>
+</html>

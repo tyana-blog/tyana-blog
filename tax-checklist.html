@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副業・確定申告チェックリスト | ちゃなのホームページ</title>
+<meta name="description" content="会社員をしながら同人で副収入がある人のための、確定申告・経費のチェックリスト。国税庁の一次情報にもとづく一般情報です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="副業・確定申告チェックリスト | ちゃなのホームページ">
+<meta property="og:description" content="同人作家向けの確定申告・経費のチェックリスト。国税庁の一次情報にもとづく一般情報です。">
+<meta property="og:image" content="calc-mascot.png">
+<meta name="theme-color" content="#1e40af">
+<link rel="icon" href="calc-mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools-common.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<div class="logo-row">
+<div class="logo-mascot"><img src="calc-mascot.png" alt="ちゃなのホームページのマスコット"></div>
+<div>
+<p class="logo">ちゃなのホームページ</p>
+<p class="logo-sub">DL同人作家 ちゃな の個人サイト ✦ 同人ツール</p>
+</div>
+</div>
+<p class="nav-label">✦ フロア案内 ✦</p>
+<nav class="nav" aria-label="サイトナビゲーション">
+<a class="nav-item" href="index.html"><span>トップ</span></a>
+<a class="nav-item" href="calculator.html"><span>手数料・売上計算</span></a>
+<a class="nav-item" href="scheduler.html"><span>発売日逆算</span></a>
+<a class="nav-item" href="ledger.html"><span>売上メモ＆集計</span></a>
+<a class="nav-item" href="market-checker.html"><span>相場チェッカー</span></a>
+<a class="nav-item" href="roadmap.html"><span>1作目ロードマップ</span></a>
+<a class="nav-item" href="newsletter.html"><span>更新通知の登録</span></a>
+</nav>
+<div class="gradline" aria-hidden="true"></div>
+<h1>副業・確定申告チェックリスト</h1>
+<p class="sub">会社員をしながら同人で副収入がある人のための、<strong>確定申告・経費のチェックリスト</strong>です。国税庁の一次情報にもとづく一般情報です。</p>
+</header>
+
+<div class="card">
+<div class="warn" style="margin-top:0">
+<strong>このページは一般情報であり、税務相談ではありません。</strong><br>
+個別の判断（申告が必要かどうか、所得の区分、経費になるかどうか）は、税務署や税理士にご確認ください。税制は変わることがあります。最新の情報は国税庁の公式ページでご確認ください。
+</div>
+</div>
+
+<div class="wallpaper">
+<div class="glass">
+<h2>✦ あなたの進捗</h2>
+<div class="progress"><div id="progressBar" style="width:0%"></div></div>
+<p class="note" id="progressText" style="margin-top:6px">0 / 10 完了</p>
+<p class="note">チェックはこのブラウザにだけ保存されます（サーバーには送られません）。</p>
+<button class="glass-btn" id="resetBtn" type="button">チェックをすべてリセットする</button>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="num">1</span>申告の準備チェックリスト</h2>
+<div id="steps"></div>
+</div>
+
+<div class="card">
+<h2><span class="num">2</span>知っておきたいポイント（国税庁の一次情報より）</h2>
+<ul class="note">
+<li><strong>20万円ルール（所得税法第121条）</strong>：給与を1か所から受け、給与の全部が源泉徴収の対象で、給与の年間収入金額が2,000万円以下の人の場合、給与所得・退職所得以外の所得金額の合計額が20万円を超えると確定申告が必要です。判定は「収入」ではなく「所得金額」（収入−必要経費）です。出典：国税庁 No.1900「給与所得者で確定申告が必要な人」、No.2020「確定申告」（2026-12-10確認）。</li>
+<li><strong>注意：青色申告特別控除との関係</strong>：20万円判定の「給与所得及び退職所得以外の所得金額」は、確定申告書の提出等を要件とする特例を適用しないで計算します（所得税基本通達121-6）。国税庁の質疑応答事例では、青色申告特別控除55万円（・65万円）は適用前の金額で判定するとされています。控除を引いた結果が20万円以下になっても、控除前の所得が20万円超であれば申告が必要になる場合があります。</li>
+<li><strong>青色申告特別控除</strong>：青色申告者は、所得金額から55万円（一定の要件を満たす場合は65万円）または10万円を控除できます。55万円の要件は、不動産所得または事業所得を生ずべき事業を営み、正規の簿記の原則（一般的には複式簿記）により記帳し、貸借対照表・損益計算書等を確定申告書に添付して期限（翌年3月15日）までに提出することです。65万円はさらに、仕訳帳・総勘定元帳の電子帳簿保存、または確定申告書等をe-Taxで送信することのいずれかが必要です。出典：国税庁 No.2072「青色申告特別控除」（2026-12-10確認）。</li>
+<li><strong>申告期間（2026年分）</strong>：令和8年分（2026年分）の確定申告の相談・受付は、令和9年2月16日（火）から同年3月15日（月）までです。還付申告は2027年2月15日（月）以前でも提出できます。出典：国税庁 No.2020、国税庁「給与所得者の確定申告」（2026-12-10確認）。</li>
+<li><strong>雑所得と事業所得の区別</strong>：副業の原稿料等は、事業所得と認められるものを除き、原則として業務に係る雑所得に該当します（所得税基本通達35-2）。事業所得かどうかは、その所得を得るための活動が「社会通念上事業と称するに至る程度」で行っているかどうかで判定され、帳簿書類の保存がない場合は業務に係る雑所得に該当することに留意するとされています。出典：国税庁 No.1500「雑所得」、所得税基本通達35-2（2026-12-10確認）。</li>
+<li><strong>経費の考え方</strong>：必要経費は「総収入金額を得るために直接要した費用」および「その年に生じた販売費・一般管理費その他業務上の費用」です（国税庁 No.2210・No.1350）。ただし、画材・ソフト・PC・交通費・印刷代など、同人活動に特有の費目が経費になるかを列挙した国税庁の説明は確認できていません（2026-12-10時点で要確認）。個別の費目は、上の定義に当てはまるかどうかで判断することになり、判断に迷う場合は税務署にご確認ください。</li>
+<li><strong>住民税の申告</strong>：所得税の確定申告が不要な場合でも、住民税の申告が別途必要な場合があります。この点は今回確認した国税庁ページ（No.1900・No.2020）の本文には記載がなかったため、要確認です。お住まいの市区町村にご確認ください。</li>
+</ul>
+</div>
+
+<div class="card">
+<h2><span class="num">3</span>売上メモ帳と組み合わせる</h2>
+<ul class="note">
+<li><a href="ledger.html">売上メモ＆集計</a> — 月ごとの売上と源泉徴収分を記録・集計できます。確定申告のときの「記録」がここに集まります。</li>
+<li><a href="calculator.html">手数料・売上計算</a> — 価格から1本あたりの手取りを計算できます。売上と手取りの違いを確認してください。</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>出典（2026-12-10確認）</h2>
+<ul class="note">
+<li>国税庁 No.1900「給与所得者で確定申告が必要な人」<br><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm</a></li>
+<li>国税庁 No.2020「確定申告」<br><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm</a></li>
+<li>国税庁 No.2072「青色申告特別控除」<br><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm</a></li>
+<li>国税庁 No.1500「雑所得」／No.1350「事業所得の課税のしくみ」／No.2210「必要経費の知識」<br><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm</a></li>
+<li>国税庁「給与所得者の確定申告」（令和8年分）<br><a href="https://www.nta.go.jp/publication/pamph/koho/campaign/r9/Jan/02.htm">https://www.nta.go.jp/publication/pamph/koho/campaign/r9/Jan/02.htm</a></li>
+<li>所得税基本通達121-6・35-2（質疑応答事例を含む）</li>
+</ul>
+</div>
+
+<footer class="site">
+<p class="stars">✦　✧　✦　✧　✦</p>
+<p>© ちゃなのホームページ ― DL同人作家の個人サイトのツールです。</p>
+</footer>
+<div class="taskbar">
+<span class="tb-start">▶ スタート</span>
+<span class="tb-mid">ちゃなのホームページ ― 副業・確定申告チェックリスト</span>
+<span class="tb-clock" id="taskClock">--:--</span>
+</div>
+
+</div>
+
+<button id="topBtn" type="button" aria-label="トップに戻る">
+<img src="calc-mascot.png" alt="">
+<span class="toplabel">▲ TOP</span>
+</button>
+
+<script>
+var STEPS = [
+  { t: '売上と経費の記録をつける', d: '月ごとの売上（販売本数・価格）と、経費（領収書のあるもの）を記録する。', tip: '売上メモ＆集計で記録できます。' },
+  { t: '領収書・レシートを保管する', d: '経費の証拠になる領収書・レシートを、月ごとに分けて保管する。', tip: '' },
+  { t: '所得の区分を確認する', d: '同人の収入が「事業所得」か「業務に係る雑所得」か、帳簿保存の有無と合わせて考える。', tip: '国税庁の考え方：社会通念上事業と称する程度か、帳簿書類の保存があるかが基準（通達35-2）。迷う場合は税務署へ。' },
+  { t: '20万円ルールに当てはまるか確認する', d: '副業の所得金額（収入−必要経費）の合計が20万円を超えるか確認する。青色申告特別控除55万円は適用前の金額で判定する。', tip: '出典：国税庁 No.1900・No.2020。' },
+  { t: '青色申告か白色申告か決める', d: '青色申告は55万円・65万円・10万円の特別控除があるが、複式簿記と期限内申告などの要件がある。', tip: '出典：国税庁 No.2072。青色申告承認申請書の提出期限は要確認。' },
+  { t: '帳簿をつける（青色申告の場合）', d: '複式簿記で記帳し、貸借対照表・損益計算書を作れる状態にする。65万円控除には電子帳簿保存またはe-Tax送信が必要。', tip: '出典：国税庁 No.2072。' },
+  { t: 'e-Taxの準備をする', d: 'マイナンバーカードとe-Taxの利用者識別番号を用意する。65万円控除にはe-Taxでの送信が必要になる場合がある。', tip: '' },
+  { t: '確定申告書を作る', d: '売上・経費・控除をもとに申告書を作成する。2026年分の受付は2027年2月16日〜3月15日。', tip: '還付申告は2027年2月15日以前でも提出できる。' },
+  { t: '申告書を提出する', d: '期限（2027年3月15日）までに提出する。青色申告特別控除を受けるには期限内の提出が必要。', tip: '' },
+  { t: '住民税の申告を確認する', d: '所得税の確定申告が不要な場合でも、住民税の申告が別途必要な場合がある。', tip: '要確認：お住まいの市区町村にご確認ください。' }
+];
+var KEY = 'chana_taxcheck_v1';
+
+function load() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) { return {}; }
+}
+function save(state) {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+var state = load();
+var wrap = document.getElementById('steps');
+
+STEPS.forEach(function (s, i) {
+  var div = document.createElement('div');
+  div.className = 'check' + (state[i] ? ' done' : '');
+  var cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = !!state[i];
+  cb.setAttribute('aria-label', s.t);
+  cb.addEventListener('change', function () {
+    state[i] = cb.checked;
+    save(state);
+    div.classList.toggle('done', cb.checked);
+    renderProgress();
+  });
+  var body = document.createElement('div');
+  var title = document.createElement('div');
+  title.className = 'check-title';
+  title.textContent = (i + 1) + '. ' + s.t;
+  body.appendChild(title);
+  var desc = document.createElement('div');
+  desc.className = 'check-desc';
+  desc.textContent = s.d;
+  body.appendChild(desc);
+  if (s.tip) {
+    var tip = document.createElement('div');
+    tip.className = 'check-tip';
+    tip.textContent = s.tip;
+    body.appendChild(tip);
+  }
+  div.appendChild(cb);
+  div.appendChild(body);
+  wrap.appendChild(div);
+});
+
+function renderProgress() {
+  var done = 0;
+  for (var i = 0; i < STEPS.length; i++) { if (state[i]) done++; }
+  document.getElementById('progressBar').style.width = (done / STEPS.length * 100) + '%';
+  document.getElementById('progressText').textContent = done + ' / ' + STEPS.length + ' 完了';
+}
+renderProgress();
+
+document.getElementById('resetBtn').addEventListener('click', function () {
+  if (!confirm('チェックをすべてリセットしますか？')) return;
+  state = {};
+  save(state);
+  var boxes = wrap.querySelectorAll('input[type=checkbox]');
+  boxes.forEach(function (b) { b.checked = false; });
+  wrap.querySelectorAll('.check').forEach(function (c) { c.classList.remove('done'); });
+  renderProgress();
+});
+
+document.getElementById('topBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+(function () {
+  var el = document.getElementById('taskClock');
+  if (!el) return;
+  function tick() { var d = new Date(); el.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>

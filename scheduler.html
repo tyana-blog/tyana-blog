@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>発売日逆算スケジューラー | DL同人ツール</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    margin: 0; padding: 16px;
+    background: #f6f4ef; color: #2b2620;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.35rem; margin: 4px 0 2px; }
+  .sub { color: #6b6257; font-size: .85rem; margin-bottom: 16px; }
+  .card {
+    background: #fff; border: 1px solid #e3ddd2; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 14px;
+  }
+  .card h2 { font-size: 1rem; margin: 0 0 10px; border-left: 4px solid #b3543f; padding-left: 8px; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin: 10px 0 4px; }
+  label:first-of-type { margin-top: 0; }
+  input[type="number"], input[type="date"] {
+    width: 100%; padding: 9px 10px; font-size: 1rem;
+    border: 1px solid #c9c2b4; border-radius: 8px; background: #fffdf9;
+  }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  .hint { font-size: .78rem; color: #857c6e; margin-top: 2px; }
+  .kari {
+    display: inline-block; background: #f3e3c2; color: #7a5a13;
+    font-size: .7rem; font-weight: 700; border-radius: 4px; padding: 0 5px; margin-left: 4px;
+    vertical-align: middle;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid #eee7da; text-align: left; }
+  th { font-size: .78rem; color: #6b6257; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.date { white-space: nowrap; font-weight: 700; }
+  .big-date {
+    font-size: 1.5rem; font-weight: 800; color: #b3543f; margin: 2px 0;
+  }
+  .verdict { border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+  .verdict.ok { background: #e7f2e4; border: 1px solid #b9d6b0; }
+  .verdict.ng { background: #fbe9e4; border: 1px solid #efc0b2; }
+  .verdict .title { font-weight: 800; font-size: 1.05rem; }
+  .verdict ul { margin: 6px 0 0; padding-left: 18px; }
+  .howto { font-size: .83rem; color: #4d463c; }
+  .howto li { margin-bottom: 4px; }
+  .note { font-size: .78rem; color: #857c6e; }
+  .err { color: #b3261e; font-size: .85rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>発売日逆算スケジューラー</h1>
+  <p class="sub">総ページ数と作業ペースから、工程ごとの締切と「現実的な発売日」を逆算します。締切がないと延びがちなDL同人制作の、外部締切づくりに。</p>
+
+  <div class="card">
+    <h2>作品と日程</h2>
+    <div class="row">
+      <div>
+        <label for="pages">総ページ数</label>
+        <input type="number" id="pages" value="45" min="1" max="999">
+      </div>
+      <div>
+        <label for="startDate">作業開始日</label>
+        <input type="date" id="startDate" value="2026-12-06">
+      </div>
+    </div>
+    <label for="targetDate">目標発売日（任意・判定に使います）</label>
+    <input type="date" id="targetDate" value="2027-02-28">
+  </div>
+
+  <div class="card">
+    <h2>工程ごとのペース<span class="kari">仮</span></h2>
+    <p class="hint">1ページあたりの所要時間（分）。初期値は仮置きです。自分の計測値が分かったら書き換えてください。</p>
+    <div class="row">
+      <div>
+        <label for="minName">ネーム（分/ページ）</label>
+        <input type="number" id="minName" value="30" min="0">
+      </div>
+      <div>
+        <label for="minSketch">下描き（分/ページ）</label>
+        <input type="number" id="minSketch" value="60" min="0">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="minInk">ペン入れ（分/ページ）</label>
+        <input type="number" id="minInk" value="90" min="0">
+      </div>
+      <div>
+        <label for="minFinish">仕上げ（分/ページ）</label>
+        <input type="number" id="minFinish" value="60" min="0">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="coverDays">表紙・登録作業（作業日）</label>
+        <input type="number" id="coverDays" value="7" min="0">
+      </div>
+      <div>
+        <label for="bufferDays">審査・余裕の日数（暦日）<span class="kari">仮</span></label>
+        <input type="number" id="bufferDays" value="7" min="0">
+        <p class="hint">完成から発売までの待ち時間の見込み。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1週間の作業パターン</h2>
+    <div class="row">
+      <div>
+        <label for="wdDays">平日の作業日数（日/週）</label>
+        <input type="number" id="wdDays" value="5" min="0" max="5">
+      </div>
+      <div>
+        <label for="wdHours">平日1日の作業時間（時間）</label>
+        <input type="number" id="wdHours" value="2" min="0" step="0.5">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="hdDays">休日の作業日数（日/週）</label>
+        <input type="number" id="hdDays" value="2" min="0" max="2">
+      </div>
+      <div>
+        <label for="hdHours">休日1日の作業時間（時間）<span class="kari">仮</span></label>
+        <input type="number" id="hdHours" value="4" min="0" step="0.5">
+        <p class="hint">仮置きの上限目安。無理のない範囲で。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>逆算結果</h2>
+    <p id="error" class="err" style="display:none"></p>
+    <table>
+      <thead>
+        <tr><th>工程</th><th class="num">必要時間</th><th class="num">作業日数</th><th>終了予定日（締切）</th></tr>
+      </thead>
+      <tbody id="stageBody"></tbody>
+    </table>
+    <p class="note" id="totalLine"></p>
+    <p style="margin:14px 0 0; font-size:.85rem; color:#6b6257;">発売可能日の目安（表紙・登録＋審査の余裕まで含む）</p>
+    <p class="big-date" id="releaseDate">—</p>
+    <div class="verdict ok" id="verdict"></div>
+  </div>
+
+  <div class="card">
+    <h2>計算の仕組み（ブラックボックスにしません）</h2>
+    <ul class="howto">
+      <li>各工程の必要時間 ＝ 総ページ数 × 1ページあたりの所要時間。</li>
+      <li>開始日から1日ずつ進め、平日／休日の作業パターンに当たる日だけ作業時間を積み上げます（週の上限日数を超えた平日・休日は休みとして数えます）。</li>
+      <li>工程の必要時間に届いた日が、その工程の終了予定日（締切）。次の工程は翌作業日から始まります（1日の中で工程をまたがない、切り上げ方式）。</li>
+      <li>発売可能日 ＝ 表紙・登録作業の終了日 ＋ 審査・余裕の日数（暦日）。</li>
+      <li>目標判定の「使える作業日数」は、開始日から（目標発売日 − 審査・余裕の日数）までに作業パターンへ当たる日の数です。必要ペース倍率 ＝ 必要な作業日数 ÷ 使える作業日数。</li>
+      <li><span class="kari">仮</span>マークの初期値はすべて仮置きです。実測値に置き換える前提の道具です。</li>
+    </ul>
+  </div>
+
+  <p class="note">試作版です。数値は入力したペース前提の目安であり、実際の進み具合に合わせて更新してください。</p>
+</div>
+
+<script>
+"use strict";
+// ==== 計算ロジック（純粋関数） ====
+function parseDateStr(s) {
+  const p = s.split("-").map(Number);
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+function fmtDate(d) {
+  const w = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
+  return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）";
+}
+function addDays(d, n) {
+  const r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  r.setDate(r.getDate() + n);
+  return r;
+}
+function mondayKey(d) {
+  const r = addDays(d, -((d.getDay() + 6) % 7));
+  return r.getFullYear() + "-" + r.getMonth() + "-" + r.getDate();
+}
+// その日が作業日なら作業時間（時間）を、休みなら0を返す。weekCountは週ごとの使用済み日数。
+function dayHours(date, cfg, weekCount) {
+  const dow = date.getDay();
+  const key = mondayKey(date);
+  if (!weekCount[key]) weekCount[key] = { wd: 0, hd: 0 };
+  if (dow >= 1 && dow <= 5) {
+    if (weekCount[key].wd < cfg.wdDays) { weekCount[key].wd++; return cfg.wdHours; }
+  } else {
+    if (weekCount[key].hd < cfg.hdDays) { weekCount[key].hd++; return cfg.hdHours; }
+  }
+  return 0;
+}
+// 開始日から hours 時間ぶんの作業を積み上げ、{endDate, workDays, nextDate} を返す
+function consumeHours(startDate, hours, cfg) {
+  if (hours <= 0) return { endDate: addDays(startDate, -1), workDays: 0, nextDate: startDate };
+  const weekCount = {};
+  // 開始日より前の週内使用分は無いものとして、開始日を含む週は開始日から数える
+  let d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+  let acc = 0, workDays = 0, guard = 0;
+  while (acc < hours && guard < 3650) {
+    const h = dayHours(d, cfg, weekCount);
+    if (h > 0) { acc += h; workDays++; }
+    if (acc >= hours) break;
+    d = addDays(d, 1);
+    guard++;
+  }
+  return { endDate: d, workDays: workDays, nextDate: addDays(d, 1) };
+}
+// 作業日を days 日ぶん消費する（表紙・登録作業用）
+function consumeWorkDays(startDate, days, cfg) {
+  if (days <= 0) return { endDate: addDays(startDate, -1), workDays: 0, nextDate: startDate };
+  const weekCount = {};
+  let d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+  let count = 0, guard = 0;
+  while (count < days && guard < 3650) {
+    if (dayHours(d, cfg, weekCount) > 0) count++;
+    if (count >= days) break;
+    d = addDays(d, 1);
+    guard++;
+  }
+  return { endDate: d, workDays: days, nextDate: addDays(d, 1) };
+}
+// from〜to（暦日・両端含む）の作業日数を数える
+function countWorkDays(from, to, cfg) {
+  const weekCount = {};
+  let d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  const end = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+  let n = 0;
+  while (d <= end) {
+    if (dayHours(d, cfg, weekCount) > 0) n++;
+    d = addDays(d, 1);
+  }
+  return n;
+}
+function computeSchedule(cfg) {
+  const stages = [
+    { name: "ネーム", hours: cfg.pages * cfg.minName / 60 },
+    { name: "下描き", hours: cfg.pages * cfg.minSketch / 60 },
+    { name: "ペン入れ", hours: cfg.pages * cfg.minInk / 60 },
+    { name: "仕上げ", hours: cfg.pages * cfg.minFinish / 60 }
+  ];
+  let cursor = cfg.startDate;
+  let totalWorkDays = 0;
+  const results = [];
+  for (const s of stages) {
+    const r = consumeHours(cursor, s.hours, cfg);
+    results.push({ name: s.name, hours: s.hours, workDays: r.workDays, endDate: r.endDate });
+    totalWorkDays += r.workDays;
+    cursor = r.nextDate;
+  }
+  const cover = consumeWorkDays(cursor, cfg.coverDays, cfg);
+  results.push({ name: "表紙・登録作業", hours: null, workDays: cover.workDays, endDate: cover.endDate });
+  totalWorkDays += cover.workDays;
+  const releaseDate = addDays(cover.endDate, cfg.bufferDays);
+  let verdict = null;
+  if (cfg.targetDate) {
+    const workableEnd = addDays(cfg.targetDate, -cfg.bufferDays);
+    const availDays = countWorkDays(cfg.startDate, workableEnd, cfg);
+    const diffDays = Math.round((cfg.targetDate - releaseDate) / 86400000);
+    verdict = {
+      availDays: availDays,
+      needDays: totalWorkDays,
+      diffDays: diffDays,
+      ok: releaseDate <= cfg.targetDate,
+      paceRatio: availDays > 0 ? totalWorkDays / availDays : Infinity,
+      hoursPerWorkday: availDays > 0 ?
+        (stages.reduce((a, s) => a + s.hours, 0) / Math.max(availDays - cfg.coverDays, 1)) : Infinity
+    };
+  }
+  return { results: results, totalWorkDays: totalWorkDays, releaseDate: releaseDate, verdict: verdict };
+}
+// ==== UI ====
+function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
+function render() {
+  const err = document.getElementById("error");
+  const cfg = {
+    pages: num("pages"),
+    startDate: parseDateStr(document.getElementById("startDate").value || "2026-12-06"),
+    targetDate: document.getElementById("targetDate").value ? parseDateStr(document.getElementById("targetDate").value) : null,
+    minName: num("minName"), minSketch: num("minSketch"),
+    minInk: num("minInk"), minFinish: num("minFinish"),
+    coverDays: num("coverDays"), bufferDays: num("bufferDays"),
+    wdDays: num("wdDays"), wdHours: num("wdHours"),
+    hdDays: num("hdDays"), hdHours: num("hdHours")
+  };
+  const weeklyHours = cfg.wdDays * cfg.wdHours + cfg.hdDays * cfg.hdHours;
+  if (cfg.pages <= 0 || weeklyHours <= 0) {
+    err.style.display = "block";
+    err.textContent = "総ページ数と、週の作業時間（平日・休日の日数×時間）を入力してください。";
+    document.getElementById("stageBody").innerHTML = "";
+    document.getElementById("releaseDate").textContent = "—";
+    document.getElementById("verdict").innerHTML = "";
+    document.getElementById("totalLine").textContent = "";
+    return;
+  }
+  err.style.display = "none";
+  const out = computeSchedule(cfg);
+  const body = document.getElementById("stageBody");
+  body.innerHTML = "";
+  for (const r of out.results) {
+    const tr = document.createElement("tr");
+    const hoursTxt = r.hours === null ? "—" : (Math.round(r.hours * 10) / 10) + "時間";
+    tr.innerHTML = "<td>" + r.name + "</td><td class='num'>" + hoursTxt +
+      "</td><td class='num'>" + r.workDays + "日</td><td class='date'>" + fmtDate(r.endDate) + "</td>";
+    body.appendChild(tr);
+  }
+  document.getElementById("totalLine").textContent =
+    "必要な作業日数の合計：" + out.totalWorkDays + "日（週あたり作業時間 " + weeklyHours + "時間のペース）";
+  document.getElementById("releaseDate").textContent = fmtDate(out.releaseDate);
+  const v = document.getElementById("verdict");
+  if (!out.verdict) {
+    v.className = "verdict ok";
+    v.innerHTML = "<span class='title'>目標発売日が未入力です</span><br>目標発売日を入れると、間に合うかどうかを判定します。";
+    return;
+  }
+  const vd = out.verdict;
+  if (vd.ok) {
+    v.className = "verdict ok";
+    v.innerHTML = "<span class='title'>目標に間に合う見込みです</span>" +
+      "<ul><li>余裕は約" + vd.diffDays + "日です。</li>" +
+      "<li>目標までに使える作業日数 " + vd.availDays + "日 ／ 必要な作業日数 " + vd.needDays + "日。</li></ul>";
+  } else {
+    v.className = "verdict ng";
+    v.innerHTML = "<span class='title'>このペースだと目標に届きません</span>" +
+      "<ul><li>発売可能日が目標より約" + Math.abs(vd.diffDays) + "日遅れます（作業日換算で約" +
+      (vd.needDays - vd.availDays) + "日ぶん不足）。</li>" +
+      "<li>必要なペースは今の約" + (Math.round(vd.paceRatio * 100) / 100) + "倍です。</li>" +
+      "<li>ページ工程を目標に収めるには、1作業日あたり約" + (Math.round(vd.hoursPerWorkday * 10) / 10) +
+      "時間の作業量が必要です（表紙・登録作業の日数を除いて計算）。</li></ul>";
+  }
+}
+document.querySelectorAll("input").forEach(function (el) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+});
+render();
+</script>
+</body>
+</html>

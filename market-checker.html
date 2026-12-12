@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>価格帯・ページ数の相場チェッカー | ちゃなのホームページ</title>
+<meta name="description" content="何ページでいくらが相場か。ページ数と価格を入れると、ランキング帯のどこに位置するかと、1本あたりの手取り・目標達成本数が分かる無料ツール。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="価格帯・ページ数の相場チェッカー | ちゃなのホームページ">
+<meta property="og:description" content="ページ数と価格から、相場帯の位置と1本あたりの手取りが分かるDL同人作家のための無料ツール。">
+<meta property="og:image" content="calc-mascot.png">
+<meta name="theme-color" content="#1e40af">
+<link rel="icon" href="calc-mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools-common.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<div class="logo-row">
+<div class="logo-mascot"><img src="calc-mascot.png" alt="ちゃなのホームページのマスコット"></div>
+<div>
+<p class="logo">ちゃなのホームページ</p>
+<p class="logo-sub">DL同人作家 ちゃな の個人サイト ✦ 同人ツール</p>
+</div>
+</div>
+<p class="nav-label">✦ フロア案内 ✦</p>
+<nav class="nav" aria-label="サイトナビゲーション">
+<a class="nav-item" href="index.html"><span>トップ</span></a>
+<a class="nav-item" href="calculator.html"><span>手数料・売上計算</span></a>
+<a class="nav-item" href="scheduler.html"><span>発売日逆算</span></a>
+<a class="nav-item" href="ledger.html"><span>売上メモ＆集計</span></a>
+<a class="nav-item active" href="market-checker.html"><span>相場チェッカー</span></a>
+<a class="nav-item" href="roadmap.html"><span>1作目ロードマップ</span></a>
+<a class="nav-item" href="newsletter.html"><span>更新通知の登録</span></a>
+</nav>
+<div class="gradline" aria-hidden="true"></div>
+<h1>価格帯・ページ数の相場チェッカー</h1>
+<p class="sub">ページ数と価格を入れると、<strong>ランキング帯のどこに位置するか</strong>と、<strong>1本あたりの手取り</strong>が分かります。価格そのものの決め方の不安を解くツールです。</p>
+</header>
+
+<div class="card">
+<h2><span class="num">1</span>ページ数と販売価格</h2>
+<label for="pages">ページ数（ページ）</label>
+<input type="number" id="pages" value="45" min="1" step="1">
+<div class="chips" id="pageChips">
+<button data-pages="30">30P</button>
+<button data-pages="38">38P</button>
+<button data-pages="45">45P</button>
+<button data-pages="50">50P</button>
+<button data-pages="80">80P</button>
+<button data-pages="100">100P</button>
+</div>
+<label for="price">販売価格（税込・円）</label>
+<input type="number" id="price" value="770" min="110" step="1">
+<div class="chips" id="priceChips">
+<button data-price="550">550円</button>
+<button data-price="660">660円</button>
+<button data-price="770">770円</button>
+<button data-price="880">880円</button>
+<button data-price="990">990円</button>
+<button data-price="1100">1,100円</button>
+<button data-price="1320">1,320円</button>
+</div>
+<div class="seg" id="invoiceSeg" style="margin-top:12px">
+<button data-invoice="registered" class="active">インボイス登録あり</button>
+<button data-invoice="unregistered">インボイス未申請（現行期間）</button>
+</div>
+<label for="target">目標の手取り額（円）</label>
+<input type="number" id="target" value="200000" min="1" step="1">
+<div class="chips" id="targetChips">
+<button data-target="50000">5万円</button>
+<button data-target="100000">10万円</button>
+<button data-target="200000">20万円</button>
+<button data-target="300000">30万円</button>
+</div>
+</div>
+
+<div class="wallpaper">
+<div class="glass">
+<h2>✦ 相場チェックの結果</h2>
+<div class="result">
+<div class="stat s1"><div class="k">1本あたり手取り</div><div class="v" id="netPer">—</div></div>
+<div class="stat s2"><div class="k">手取り率</div><div class="v" id="netRate">—</div></div>
+<div class="stat s3"><div class="k">ページ単価</div><div class="v" id="perPage">—</div></div>
+<div class="stat s4"><div class="k">目標達成に必要な本数</div><div class="v" id="copies">—</div></div>
+<div class="stat wide"><div class="k">相場帯の位置</div><div class="v" id="verdict" style="font-size:20px">—</div></div>
+</div>
+<p class="note" id="verdictDetail" style="margin-top:10px"></p>
+<p class="note" id="approxNote" style="margin-top:6px"></p>
+<button class="glass-btn" id="copyBtn" type="button">計算結果をコピーする</button>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="num">2</span>参考：2026-12-07時点のランキング帯</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>サイト・順位</th><th>ページ数</th><th>価格</th><th>ページ単価</th><th>週間販売数</th></tr></thead>
+<tbody>
+<tr><td>FANZA週間4位</td><td>50P</td><td>660円</td><td>13.2円/P</td><td>15,472本</td></tr>
+<tr><td>FANZA週間2位</td><td>158P</td><td>990円</td><td>6.3円/P</td><td>12,953本</td></tr>
+<tr><td>FANZA週間5位</td><td>75P</td><td>990円</td><td>13.2円/P</td><td>9,490本</td></tr>
+<tr><td>FANZA週間9位</td><td>79P</td><td>910円</td><td>11.5円/P</td><td>6,642本</td></tr>
+<tr><td>DLsite週間4位</td><td>38P</td><td>654円</td><td>17.2円/P</td><td>2,452本</td></tr>
+<tr><td>DLsite週間6位</td><td>51P</td><td>880円</td><td>17.3円/P</td><td>1,518本</td></tr>
+<tr><td>DLsite週間8位</td><td>31P</td><td>693円</td><td>22.4円/P</td><td>1,405本</td></tr>
+<tr><td>DLsite週間2位</td><td>106P</td><td>990円</td><td>9.3円/P</td><td>2,423本</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">DLsite週間トップ10の価格帯は600〜1,700円台が中心で、中央値帯は880〜891円（2026-12-07調査）。FANZA週間トップ10のコミックは660〜6,380円と幅が広く、総集編・シリーズものが上位に多いです。詳しくは<a href="market-watch.html">DL同人・相場ウォッチ</a>へ。</p>
+</div>
+
+<div class="card">
+<h2>このチェックについて</h2>
+<ul class="note">
+<li>手取りはFANZA同人／DLsiteの公式の卸価格表（2026-12-06確認）にもとづきます。110円刻みの表にない価格は、前後の表の値から直線補間した概算です。</li>
+<li>相場データは2026-12-07の週次ランキング調査のスナップショットです。ランキングは週ごとに変わるため、あくまで「その時点の目安」です。</li>
+<li>DLsiteの順位は人気順で、販売数順ではありません。価格は調査時点のキャンペーン価格（割引後）です。</li>
+<li>ページ単価は目安のひとつです。ジャンル・シリーズ・総集編かどうかで相場は大きく変わります。価格を決めるときは「本数」と「手取り率」も一緒に見てください。詳しい計算は<a href="calculator.html">手数料・売上計算</a>へ。</li>
+<li>月末締め・翌月20日支払い。合計3,000円未満は翌月繰り越し。源泉徴収あり。</li>
+</ul>
+<p class="note">出典（2026-12-07確認）：週次ランキング調査スナップショット（FANZA同人 総合ランキング週間、DLsite 同人 マンガ・CGランキング週間）。手数料表の出典：DLsite公式「サークル向けFAQ」・FANZA同人公式「販売について」（2026-12-06確認）。</p>
+</div>
+
+<footer class="site">
+<p class="stars">✦　✧　✦　✧　✦</p>
+<p>© ちゃなのホームページ ― DL同人作家の個人サイトのツールです。</p>
+<p>この計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
+</footer>
+<div class="taskbar">
+<span class="tb-start">▶ スタート</span>
+<span class="tb-mid">ちゃなのホームページ ― 相場チェッカー</span>
+<span class="tb-clock" id="taskClock">--:--</span>
+</div>
+
+</div>
+
+<button id="topBtn" type="button" aria-label="トップに戻る">
+<img src="calc-mascot.png" alt="">
+<span class="toplabel">▲ TOP</span>
+</button>
+
+<script>
+// 公式の卸価格表（税込・2026-12-06確認）。[販売価格, 卸価格]。計算サイトv8と同一の表。
+const TABLE_REGISTERED = [[110,55],[220,110],[330,165],[440,220],[550,275],[660,330],[770,440],[880,495],[990,550],[1100,660],[1210,770],[1320,880],[1430,990],[1540,1045],[1650,1100],[1760,1210],[1870,1320],[1980,1430],[2090,1540],[2200,1595],[2310,1650],[2420,1760],[2530,1870],[2640,1980],[2750,2090],[2860,2145],[2970,2200],[3080,2310],[3190,2420],[3300,2530],[3410,2640],[3520,2695],[3630,2750],[3740,2860],[3850,2970],[3960,3080],[4070,3190],[4180,3300],[4290,3410]];
+const TABLE_UNREGISTERED = [[110,53],[220,106],[330,160],[440,213],[550,266],[660,320],[770,427],[880,480],[990,533],[1100,640],[1210,747],[1320,854],[1430,961],[1540,1014],[1650,1067],[1760,1174],[1870,1281],[1980,1388],[2090,1495],[2200,1548],[2310,1601],[2420,1708],[2530,1815],[2640,1922],[2750,2029],[2860,2082],[2970,2135],[3080,2242],[3190,2349],[3300,2456],[3410,2563],[3520,2616],[3630,2669],[3740,2776],[3850,2883],[3960,2990],[4070,3097],[4180,3203],[4290,3310]];
+
+function netFor(price, invoice) {
+const t = invoice === 'registered'? TABLE_REGISTERED: TABLE_UNREGISTERED;
+for (let i = 0; i < t.length; i++) {
+if (t[i][0] === price) return { net: t[i][1], approx: false};
+if (t[i][0] > price) {
+if (i === 0) return { net: t[0][1], approx: true};
+const p0 = t[i - 1], p1 = t[i];
+const net = Math.round(p0[1] + (p1[1] - p0[1]) * (price - p0[0]) / (p1[0] - p0[0]));
+return { net: net, approx: true};
+}
+}
+// 4,290円超：登録あり80%、未申請は率で概算（計算サイトv8と同じ扱い）
+const rate = invoice === 'registered'? 0.8: 0.77;
+return { net: Math.floor(price * rate), approx: true};
+}
+
+const $ = function (id) { return document.getElementById(id);};
+let invoice = 'registered';
+
+function fmt(n) { return n.toLocaleString('ja-JP');}
+
+function calc() {
+const pages = Math.max(1, parseInt($('pages').value, 10) || 0);
+const price = Math.max(110, parseInt($('price').value, 10) || 0);
+const target = Math.max(1, parseInt($('target').value, 10) || 0);
+const r = netFor(price, invoice);
+const net = r.net;
+const rate = (net / price * 100);
+const perPage = price / pages;
+const copies = Math.ceil(target / net);
+
+$('netPer').textContent = fmt(net) + '円';
+$('netRate').textContent = rate.toFixed(1) + '%';
+$('perPage').textContent = perPage.toFixed(1) + '円/P';
+$('copies').textContent = fmt(copies) + '本';
+
+// 相場帯の判定（2026-12-07スナップショット基準）
+let verdict = '', detail = '';
+const inDlsiteBand = price >= 600 && price <= 1700;
+if (perPage < 13) {
+verdict = 'ページ単価は割安寄り';
+detail = '1ページあたり ' + perPage.toFixed(1) + '円は、ランキング帯の作品と比べると割安寄りです。ページ数が多い作品（長編・総集編）では単価が下がりやすい傾向があります。';
+} else if (perPage <= 18) {
+verdict = '相場の中心帯';
+detail = '1ページあたり ' + perPage.toFixed(1) + '円は、DLsite週間トップ帯（38P・654円＝17.2円/P、51P・880円＝17.3円/P）と同じくらいの中心帯です。';
+} else if (perPage <= 23) {
+verdict = 'ページ単価はやや高め';
+detail = '1ページあたり ' + perPage.toFixed(1) + '円は、中心帯よりやや高めです。短めの作品や、絵の密度・ジャンルで納得感がある価格帯です。';
+} else {
+verdict = 'ページ単価は高め';
+detail = '1ページあたり ' + perPage.toFixed(1) + '円は、ランキング帯と比べると高めです。短いページ数でこの価格にする場合は、サンプルやセールスポイントでの納得感がとくに大事になります。';
+}
+if (inDlsiteBand) {
+detail += '価格 ' + fmt(price) + '円はDLsite週間トップ10の中心帯（600〜1,700円台）に入っています。';
+} else if (price < 600) {
+detail += '価格 ' + fmt(price) + '円はDLsite週間トップ10の中心帯（600〜1,700円台）より安めです。';
+} else {
+detail += '価格 ' + fmt(price) + '円はDLsite週間トップ10の中心帯（600〜1,700円台）より高めです。FANZAでは総集編・シリーズものが高価格帯に入っています。';
+}
+$('verdict').textContent = verdict;
+$('verdictDetail').textContent = detail;
+$('approxNote').textContent = r.approx
+? '※ この価格は公式の卸価格表にないため、手取りは前後の表の値からの概算です。正確な手取りは公式表でご確認ください。'
+: '';
+}
+
+$('invoiceSeg').addEventListener('click', function (e) {
+const b = e.target.closest('button'); if (!b) return;
+invoice = b.dataset.invoice;
+document.querySelectorAll('#invoiceSeg button').forEach(function (x) { x.classList.toggle('active', x === b);});
+calc();
+});
+function bindChips(id, targetId) {
+$(id).addEventListener('click', function (e) {
+const b = e.target.closest('button'); if (!b) return;
+const key = Object.keys(b.dataset)[0];
+$(targetId).value = b.dataset[key];
+calc();
+});
+}
+bindChips('pageChips', 'pages');
+bindChips('priceChips', 'price');
+bindChips('targetChips', 'target');
+['pages', 'price', 'target'].forEach(function (id) { $(id).addEventListener('input', calc);});
+
+$('copyBtn').addEventListener('click', function () {
+const text = '' + $('pages').value + 'P・' + fmt(parseInt($('price').value, 10) || 0) + '円 → 手取り' + $('netPer').textContent + '（手取り率' + $('netRate').textContent + '）・ページ単価' + $('perPage').textContent + '・目標達成' + $('copies').textContent + '／' + $('verdict').textContent + '（2026-12-07時点の相場が目安）';
+const done = function () { $('copyBtn').textContent = 'コピーしました ✓'; setTimeout(function () { $('copyBtn').textContent = '計算結果をコピーする';}, 2000);};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done();});
+} else { fallbackCopy(text); done();}
+function fallbackCopy(t) {
+const ta = document.createElement('textarea');
+ta.value = t; document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy');} catch (e) {}
+document.body.removeChild(ta);
+}
+});
+
+document.getElementById('topBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth'});});
+(function () {
+var el = document.getElementById('taskClock');
+if (!el) return;
+function tick() { var d = new Date(); el.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);}
+tick(); setInterval(tick, 30000);
+})();
+calc();
+</script>
+</body>
+</html>

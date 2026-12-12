@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tyana.blog</title>
+<meta name="description" content="DL同人漫画を描いている、ちゃなの個人サイト。1作目制作中。作品の案内と、制作に役立つ無料の計算ツールなどを公開しています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tyana.blog">
+<meta property="og:description" content="DL同人・イラストを描いている、ちゃなの個人サイト。1作目制作中。手数料・売上計算ツールも公開中。">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+a { color: #1d4ed8; }
+a:hover { color: #1e3a8a; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+
+/* ヘッダー：ロゴ＋最小限のナビ。下は太い区切り線 */
+header { padding-bottom: 20px; border-bottom: 3px solid #111; }
+.logo { display: block; width: 280px; max-width: 80%; height: auto; }
+nav { margin-top: 20px; font-size: 15px; }
+nav a { color: #111; text-decoration: none; margin-right: 22px; }
+nav a:hover { text-decoration: underline; }
+
+/* 導入：2〜3行だけ */
+.intro { margin-top: 32px; }
+.intro p { margin: 0 0 8px; }
+.intro p:last-child { margin-bottom: 0; }
+
+/* セクション：太い線＋英字タイトル */
+section { margin-top: 56px; padding-top: 20px; border-top: 3px solid #111; }
+.sec-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.08em; }
+.sec-title-ja { margin: 2px 0 20px; font-size: 13px; color: #666; }
+section p { margin: 0 0 12px; }
+section p:last-child { margin-bottom: 0; }
+.note { font-size: 13px; color: #666; }
+
+/* 作品：タイトル＋状態だけ */
+.works-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.work h3 { margin: 12px 0 4px; font-size: 16px; }
+.work p { margin: 0; font-size: 14px; color: #333; }
+.work .status { color: #666; }
+
+/* 記事・お知らせ：日付＋タイトルの一覧（manablog式。準備ができたら行を追加する） */
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { padding: 10px 0; border-bottom: 1px solid #e4e4e7; }
+.post-list .date { display: inline-block; width: 110px; color: #666; font-size: 14px; }
+.post-list a { color: #111; text-decoration: none; }
+.post-list a:hover { text-decoration: underline; }
+
+/* ツール：名前＋一行説明の素直な一覧 */
+.tool-list { list-style: none; margin: 0; padding: 0; }
+.tool-list li { padding: 12px 0; border-bottom: 1px solid #e4e4e7; }
+.tool-list li:last-child { border-bottom: none; }
+.tool-list .desc { font-size: 14px; color: #333; }
+
+/* リンク：素直な縦並び */
+.link-list { list-style: none; margin: 0; padding: 0; }
+.link-list li { padding: 6px 0; }
+.soon { color: #666; }
+
+/* フッター：細い線＋小さな文字だけ */
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 13px; color: #666; }
+footer p { margin: 0 0 8px; }
+footer p:last-child { margin-bottom: 0; }
+
+@media (max-width: 560px) {
+  .works-grid { grid-template-columns: 1fr; }
+  .post-list .date { display: block; width: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<img class="logo" src="logo-a-en.png" alt="tyana.blog">
+<nav>
+<a href="#works">作品</a>
+<a href="#blog">記事</a>
+<a href="#tools">ツール</a>
+<a href="#links">リンク</a>
+<a href="#contact">問い合わせ</a>
+</nav>
+</header>
+
+<div class="intro">
+<p>DL同人・イラストを描いています。ペンネームは「ちゃな」です。</p>
+<p>1作目（40〜50ページ）を制作中。販売開始目標：2027年2月28日。</p>
+</div>
+
+<section id="works">
+<h2 class="sec-title">WORKS</h2>
+<p class="sec-title-ja">作品</p>
+<div class="works-grid">
+<div class="work">
+<h3>1作目（タイトル未定）</h3>
+<p>40〜50ページ。制作中（ネーム工程）。</p>
+<p class="status">販売開始目標：2027年2月28日</p>
+</div>
+</div>
+<p class="note">購入案内は準備中です（FANZA／DLsiteで販売予定）。</p>
+</section>
+
+<section id="blog">
+<h2 class="sec-title">BLOG</h2>
+<p class="sec-title-ja">記事</p>
+<p>記事は準備中です。できたらここに載せます。</p>
+</section>
+
+<section id="news">
+<h2 class="sec-title">NEWS</h2>
+<p class="sec-title-ja">お知らせ</p>
+<p>お知らせは準備中です。更新が入ったらここに載せます。</p>
+</section>
+
+<section id="tools">
+<h2 class="sec-title">TOOLS</h2>
+<p class="sec-title-ja">ツール</p>
+<ul class="tool-list">
+<li><a href="calculator.html">手数料・売上計算ツール</a><br><span class="desc">FANZA同人／DLsiteの手数料と手取り、目標金額までの販売数を計算します。</span></li>
+<li><a href="scheduler.html">発売日逆算スケジューラー</a><br><span class="desc">発売日から逆算して、作業スケジュールを作ります。</span></li>
+<li><a href="ledger.html">売上メモ＆集計ツール</a><br><span class="desc">売上をメモして、集計します。</span></li>
+<li><a href="market-checker.html">価格帯・ページ数の相場チェッカー</a><br><span class="desc">ページ数と価格帯から、相場の目安を確認します。</span></li>
+<li><a href="roadmap.html">1作目ロードマップ・チェックリスト</a><br><span class="desc">1作目の進め方を、チェックリストで確認します。</span></li>
+<li><a href="newsletter.html">新作・更新通知の登録</a><br><span class="desc">新作の発売日やサイトの更新をメールでお知らせします。現在準備中です。</span></li>
+<li><a href="hourly-wage.html">同人時給チェッカー</a><br><span class="desc">作業時間と売上から、同人の時給を計算します。</span></li>
+<li><a href="promo-maker.html">宣伝文メーカー</a><br><span class="desc">作品の宣伝文を作ります。</span></li>
+<li><a href="tax-checklist.html">副業・確定申告チェックリスト</a><br><span class="desc">副業の確定申告で確認することをまとめています。</span></li>
+<li><a href="market-watch.html">DL同人・相場ウォッチ</a><br><span class="desc">DL同人の相場をまとめています（2026-12-07時点の記録）。</span></li>
+</ul>
+<p class="note">計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
+</section>
+
+<section id="links">
+<h2 class="sec-title">LINKS</h2>
+<p class="sec-title-ja">リンク</p>
+<ul class="link-list">
+<li><a href="https://x.com/tyabadanamochio" target="_blank" rel="noopener">X（@tyabadanamochio）</a></li>
+<li><a href="https://ci-en.dlsite.com/creator/42429" target="_blank" rel="noopener">Ci-en（ちゃなログ）</a></li>
+<li><a href="https://www.youtube.com/@tyana_dojin" target="_blank" rel="noopener">YouTube（〖DL同人ch〗ちゃなどうじん）</a></li>
+<li><a href="https://www.pixiv.net/users/104616700" target="_blank" rel="noopener">pixiv</a></li>
+<li><a href="https://marshmallow-qa.com/tsgeoieandv0x67" target="_blank" rel="noopener">マシュマロ</a></li>
+<li><a href="https://odaibako.net/u/tyana" target="_blank" rel="noopener">お題箱</a></li>
+<li><span class="soon">FANZA販売ページ（準備中）</span></li>
+</ul>
+</section>
+
+<section id="youtube">
+<h2 class="sec-title">YOUTUBE</h2>
+<p class="sec-title-ja">YouTubeチャンネル</p>
+<p><a href="https://www.youtube.com/@tyana_dojin" target="_blank" rel="noopener">〖DL同人ch〗ちゃなどうじん</a></p>
+<p>漫画初心者のちゃながDL同人で月20万稼げるようになるまでのリアルな情報を届けるチャンネルです。DL同人の制作過程や結果を話します。</p>
+</section>
+
+<section id="contact">
+<h2 class="sec-title">CONTACT</h2>
+<p class="sec-title-ja">問い合わせ</p>
+<p>ご連絡はXのDM、もしくはメールでお願いします。XのDMのほうが早く確認できる場合があります。</p>
+<p class="note">確認のタイミングにより、返信まで少しお時間をいただくことがあります。フォームはまだ設置していません。</p>
+</section>
+
+<footer>
+<p>© tyana.blog</p>
+<p>このサイトの計算ツールは、FANZA同人およびDLsiteの公式ページに掲載された価格表（卸価格・販売手数料）にもとづいて計算しています。最新の条件は各公式サイトでご確認ください。</p>
+</footer>
+
+</div>
+</body>
+</html>

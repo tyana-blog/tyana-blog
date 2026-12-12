@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同人時給チェッカー | ちゃなのホームページ</title>
+<meta name="description" content="制作時間と手取りを入れると「同人の時給」が分かる無料ツール。自分の作業の対価を可視化します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="同人時給チェッカー | ちゃなのホームページ">
+<meta property="og:description" content="制作時間と手取りから、同人の時給を計算する無料ツール。">
+<meta property="og:image" content="calc-mascot.png">
+<meta name="theme-color" content="#1e40af">
+<link rel="icon" href="calc-mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools-common.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<div class="logo-row">
+<div class="logo-mascot"><img src="calc-mascot.png" alt="ちゃなのホームページのマスコット"></div>
+<div>
+<p class="logo">ちゃなのホームページ</p>
+<p class="logo-sub">DL同人作家 ちゃな の個人サイト ✦ 同人ツール</p>
+</div>
+</div>
+<p class="nav-label">✦ フロア案内 ✦</p>
+<nav class="nav" aria-label="サイトナビゲーション">
+<a class="nav-item" href="index.html"><span>トップ</span></a>
+<a class="nav-item" href="calculator.html"><span>手数料・売上計算</span></a>
+<a class="nav-item" href="scheduler.html"><span>発売日逆算</span></a>
+<a class="nav-item" href="ledger.html"><span>売上メモ＆集計</span></a>
+<a class="nav-item" href="market-checker.html"><span>相場チェッカー</span></a>
+<a class="nav-item" href="roadmap.html"><span>1作目ロードマップ</span></a>
+<a class="nav-item" href="newsletter.html"><span>更新通知の登録</span></a>
+</nav>
+<div class="gradline" aria-hidden="true"></div>
+<h1>同人時給チェッカー</h1>
+<p class="sub">制作時間と手取りを入れると、<strong>「同人の時給」</strong>が分かります。自分の作業の対価を可視化するツールです。</p>
+</header>
+
+<div class="card">
+<h2><span class="num">1</span>制作時間と手取り</h2>
+<label for="hours">制作にかかった時間（時間）</label>
+<input type="number" id="hours" value="120" min="0.5" step="0.5">
+<div class="chips" id="hourChips">
+<button data-hours="40">40時間</button>
+<button data-hours="80">80時間</button>
+<button data-hours="120">120時間</button>
+<button data-hours="200">200時間</button>
+<button data-hours="300">300時間</button>
+</div>
+<label for="net">手取りの合計（円）</label>
+<input type="number" id="net" value="80000" min="0" step="1">
+<div class="chips" id="netChips">
+<button data-net="30000">3万円</button>
+<button data-net="50000">5万円</button>
+<button data-net="80000">8万円</button>
+<button data-net="100000">10万円</button>
+<button data-net="200000">20万円</button>
+</div>
+<p class="note">手取りが分からない場合は、<a href="calculator.html">手数料・売上計算</a>で「価格×本数」から1本あたりの手取りを出してから入力してください（価格×本数×手取り率ではありません。1本あたりの手取り×本数で計算してください）。</p>
+<label for="targetWage">目標の時給（円・任意）</label>
+<input type="number" id="targetWage" value="1000" min="0" step="1">
+<div class="chips" id="wageChips">
+<button data-wage="500">500円</button>
+<button data-wage="1000">1,000円</button>
+<button data-wage="1500">1,500円</button>
+<button data-wage="2000">2,000円</button>
+</div>
+</div>
+
+<div class="wallpaper">
+<div class="glass">
+<h2>✦ あなたの同人時給</h2>
+<div class="result">
+<div class="stat wide"><div class="k">時給</div><div class="v" id="wage">—</div></div>
+<div class="stat s1"><div class="k">1時間あたりの手取り</div><div class="v" id="perHour">—</div></div>
+<div class="stat s2"><div class="k">目標時給に必要な手取り</div><div class="v" id="needNet">—</div></div>
+<div class="stat s3"><div class="k">目標時給との差</div><div class="v" id="wageDiff">—</div></div>
+<div class="stat s4"><div class="k">1日2時間で換算すると</div><div class="v" id="perDay">—</div></div>
+</div>
+<p class="note" id="wageNote" style="margin-top:10px"></p>
+<button class="glass-btn" id="copyBtn" type="button">結果をコピーしてシェアする</button>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="num">2</span>時給の見方</h2>
+<ul class="note">
+<li>時給は「手取り ÷ 制作時間」の1式です。制作時間には、プロット・ネーム・下書き・ペン入れ・仕上げ・申請まですべての時間を含めるのがおすすめです。</li>
+<li>時給が低く見えても、作品は発売後も売れ続けることがあります。発売直後の時給と、1年後の時給は別物です。</li>
+<li>時給を上げる方法は3つだけです。手取りを増やす（価格・本数）、時間を減らす（工程の効率化）、売れ続ける作品にする（ロングセラー）。どれも<a href="calculator.html">手数料・売上計算</a>や<a href="market-checker.html">相場チェッカー</a>と一緒に考えるのがおすすめです。</li>
+<li>この時給は「手取り÷時間」の目安です。税金・経費は引いていません。経費や申告の整理は<a href="ledger.html">売上メモ＆集計</a>と<a href="tax-checklist.html">副業・確定申告チェックリスト</a>へ。</li>
+</ul>
+</div>
+
+<footer class="site">
+<p class="stars">✦　✧　✦　✧　✦</p>
+<p>© ちゃなのホームページ ― DL同人作家の個人サイトのツールです。</p>
+</footer>
+<div class="taskbar">
+<span class="tb-start">▶ スタート</span>
+<span class="tb-mid">ちゃなのホームページ ― 同人時給チェッカー</span>
+<span class="tb-clock" id="taskClock">--:--</span>
+</div>
+
+</div>
+
+<button id="topBtn" type="button" aria-label="トップに戻る">
+<img src="calc-mascot.png" alt="">
+<span class="toplabel">▲ TOP</span>
+</button>
+
+<script>
+const $ = function (id) { return document.getElementById(id);};
+function fmt(n) { return Math.round(n).toLocaleString('ja-JP');}
+
+function calc() {
+const hours = parseFloat($('hours').value) || 0;
+const net = parseInt($('net').value, 10) || 0;
+const targetWage = parseInt($('targetWage').value, 10) || 0;
+if (hours <= 0) {
+$('wage').textContent = '—';
+$('perHour').textContent = '—';
+$('needNet').textContent = '—';
+$('wageDiff').textContent = '—';
+$('perDay').textContent = '—';
+$('wageNote').textContent = '制作時間を入力してください。';
+return;
+}
+const wage = net / hours;
+const needNet = targetWage * hours;
+const diff = wage - targetWage;
+$('wage').textContent = fmt(wage) + '円';
+$('perHour').textContent = fmt(wage) + '円';
+$('needNet').textContent = fmt(needNet) + '円';
+$('wageDiff').textContent = (diff >= 0? '+': '') + fmt(diff) + '円';
+$('perDay').textContent = fmt(wage * 2) + '円/日';
+let note = '';
+if (wage < 500) {
+note = '時給 ' + fmt(wage) + '円。制作時間に対して手取りがまだ小さい状態です。価格・本数・工程の見直しは、相場チェッカーと手数料計算で一緒に考えてみてください。';
+} else if (wage < 1000) {
+note = '時給 ' + fmt(wage) + '円。1作目としてはよくある水準です。発売後のロングセラーで時給は上がっていきます。';
+} else if (wage < 2000) {
+note = '時給 ' + fmt(wage) + '円。副業として十分に成り立つ水準です。';
+} else {
+note = '時給 ' + fmt(wage) + '円。かなり良い水準です。このペースを維持できる仕組み（工程の型・宣伝の型）を残しておくのがおすすめです。';
+}
+if (targetWage > 0) {
+note += diff >= 0? '目標時給 ' + fmt(targetWage) + '円を達成しています。': '目標時給 ' + fmt(targetWage) + '円まで、あと手取り ' + fmt(needNet - net) + '円が必要です。';
+}
+$('wageNote').textContent = note;
+}
+
+function bindChips(id, targetId, key) {
+$(id).addEventListener('click', function (e) {
+const b = e.target.closest('button'); if (!b) return;
+$(targetId).value = b.dataset[key];
+calc();
+});
+}
+bindChips('hourChips', 'hours', 'hours');
+bindChips('netChips', 'net', 'net');
+bindChips('wageChips', 'targetWage', 'wage');
+['hours', 'net', 'targetWage'].forEach(function (id) { $(id).addEventListener('input', calc);});
+
+$('copyBtn').addEventListener('click', function () {
+const text = '制作' + $('hours').value + '時間・手取り' + fmt(parseInt($('net').value, 10) || 0) + '円 → 時給' + $('wage').textContent + '／ちゃなのホームページの同人時給チェッカーで計算';
+const done = function () { $('copyBtn').textContent = 'コピーしました ✓'; setTimeout(function () { $('copyBtn').textContent = '結果をコピーしてシェアする';}, 2000);};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done();});
+} else { fallbackCopy(text); done();}
+function fallbackCopy(t) {
+const ta = document.createElement('textarea');
+ta.value = t; document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy');} catch (e) {}
+document.body.removeChild(ta);
+}
+});
+
+document.getElementById('topBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth'});});
+(function () {
+var el = document.getElementById('taskClock');
+if (!el) return;
+function tick() { var d = new Date(); el.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);}
+tick(); setInterval(tick, 30000);
+})();
+calc();
+</script>
+</body>
+</html>
