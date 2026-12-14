@@ -208,7 +208,8 @@ document.getElementById('copyBtn').addEventListener('click', async ()=>{
   catch(e){ resultEl.textContent = text; }
 });
 document.getElementById('shareBtn').addEventListener('click', ()=>{
-  const text = 'わくわくスロット キャラ版で引いたお題：' + resultEl.textContent.replace(/（コピーしました）$/,'') + ' #わくわくスロット';
+  const body = resultEl.textContent.replace(/（コピーしました）$/,'').replace(/^わくわくスロット キャラ版：/,'');
+  const text = 'わくわくスロット キャラ版で引いたお題：' + body + ' #わくわくスロット\nhttps://tyana-blog.pages.dev/keyword-slot-chara';
   window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank', 'noopener');
 });
 // レバー：クリック or 下ドラッグで引く
