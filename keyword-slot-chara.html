@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>わくわくスロット キャラ版（東方・ブルアカ） | tyana.blog</title>
+<meta name="description" content="東方・ブルアカのキャラとキーワードを組み合わせる二次創作お題スロット。レバーを引くとお題が並びます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="わくわくスロット キャラ版（東方・ブルアカ） | tyana.blog">
+<meta property="og:description" content="レバーを引くとキーワードがドンドンドンと並ぶ、アイデア出しスロット。">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+* { box-sizing: border-box; }
+body { margin:0; background:#fff; color:#111; font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",sans-serif; font-size:16px; line-height:1.8; }
+a { color:#1d4ed8; }
+.wrap { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+header { padding-bottom:20px; border-bottom:3px solid #111; }
+.logo { display:block; width:280px; max-width:80%; height:auto; }
+nav { margin-top:20px; font-size:15px; }
+nav a { color:#111; text-decoration:none; margin-right:22px; }
+h1 { font-size:28px; margin:36px 0 4px; letter-spacing:.04em; }
+.lead { color:#333; margin:0 0 8px; }
+.note { font-size:13px; color:#666; }
+section { margin-top:48px; padding-top:20px; border-top:3px solid #111; }
+.sec-title { margin:0; font-size:20px; font-weight:800; letter-spacing:.08em; }
+.sec-title-ja { margin:2px 0 20px; font-size:13px; color:#666; }
+.slot-area { display:flex; gap:16px; align-items:stretch; margin-top:24px; }
+.reels { flex:1; display:flex; flex-direction:column; gap:12px; min-width:0; }
+.reel { border:3px solid #111; padding:14px 16px; min-height:86px; display:flex; flex-direction:column; justify-content:center; background:#fff; }
+.reel .cat { font-size:12px; color:#666; letter-spacing:.1em; }
+.reel .word { font-size:26px; font-weight:800; line-height:1.35; overflow-wrap:anywhere; }
+.reel .word.long { font-size:20px; }
+.reel.spinning .word { color:#999; }
+.reel.stopped { animation:don .18s ease-out; }
+@keyframes don { 0%{transform:scale(1.03)} 100%{transform:scale(1)} }
+.lock { align-self:flex-end; font-size:12px; color:#666; background:none; border:1px solid #ccc; padding:2px 10px; cursor:pointer; font-family:inherit; }
+.lock.on { color:#fff; background:#1d4ed8; border-color:#1d4ed8; }
+button.mode.on { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
+.lever-box { width:64px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.lever-track { width:10px; height:220px; background:#111; position:relative; }
+.lever-knob { position:absolute; left:50%; top:-14px; transform:translateX(-50%); width:44px; height:44px; border-radius:50%; background:#1d4ed8; border:3px solid #111; cursor:grab; touch-action:none; }
+.lever-knob:active { cursor:grabbing; }
+.lever-label { font-size:12px; color:#666; margin-top:10px; writing-mode:vertical-rl; letter-spacing:.2em; }
+.controls { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+button.main { background:#111; color:#fff; border:3px solid #111; padding:10px 28px; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; }
+button.sub { background:#fff; color:#111; border:3px solid #111; padding:10px 20px; font-size:15px; cursor:pointer; font-family:inherit; }
+button:disabled { opacity:.4; cursor:default; }
+.result { margin-top:24px; border-top:1px solid #ddd; padding-top:16px; font-size:18px; font-weight:700; min-height:36px; }
+.adult-switch { font-size:14px; color:#333; display:flex; align-items:center; gap:8px; cursor:pointer; }
+.adult-switch input { width:18px; height:18px; accent-color:#1d4ed8; }
+footer { margin-top:64px; padding-top:20px; border-top:1px solid #ddd; font-size:13px; color:#666; }
+@media (max-width:560px){ .reel .word{font-size:22px} .reel .word.long{font-size:17px} .lever-box{width:52px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="logo-a-en.png" alt="tyana.blog">
+<nav><a href="index.html">トップ</a><a href="index.html#tools">ツール</a><a href="index.html#blog">記事</a></nav>
+</header>
+
+<h1>わくわくスロット キャラ版</h1>
+<p class="lead">東方・ブルアカのキャラとキーワードを組み合わせる、二次創作のお題スロットです。</p>
+<p class="note">基本のキーワードのみ版は <a href="keyword-slot.html">わくわくスロット</a> へ。こちらはキャラ＋キーワード3つのお題が出ます。</p>
+<div class="controls" id="modeBtns">
+  <button class="sub mode on" data-mode="touhou">東方キャラ</button>
+  <button class="sub mode" data-mode="bluearchive">ブルアカキャラ</button>
+</div>
+
+<div class="slot-area">
+  <div class="reels" id="reels"></div>
+  <div class="lever-box">
+    <div class="lever-track"><div class="lever-knob" id="lever" role="button" aria-label="レバーを引く" tabindex="0"></div></div>
+    <div class="lever-label">レバーを引く</div>
+  </div>
+</div>
+
+
+<div class="controls">
+  <label class="adult-switch"><input type="checkbox" id="adultToggle"> 成人向けのキーワードも含める</label>
+</div>
+<div class="controls">
+  <button class="main" id="spinBtn">回す</button>
+  <button class="sub" id="copyBtn" disabled>結果をコピー</button>
+  <button class="sub" id="shareBtn" disabled>Xでシェア</button>
+</div>
+<p class="result" id="result"></p>
+
+<section>
+<h2 class="sec-title">CHARACTER BOX</h2>
+<p class="sec-title-ja">キャラ追加のお題箱</p>
+<p>「他の作品のキャラも追加してほしい」という要望を受け付けています。作品名とキャラ名を送ってください。管理人が確認してから、追加できるか検討します。キーワードの提案は <a href="keyword-slot.html">基本版のキーワードお題箱</a> へどうぞ。</p>
+<p><a href="#" id="odaibakoLink">キャラ追加のお題箱へ送る（準備中）</a></p>
+<p class="note">※お題箱のリンクは公開時に差し替えます。採用は保証されません。公序良俗に反する語・個人情報・他人の権利を侵害する語は追加しません。</p>
+</section>
+
+<section>
+<h2 class="sec-title">ABOUT</h2>
+<p class="sec-title-ja">このスロットについて</p>
+<p>単語をためて組み合わせる「ワクワクキーワードメモ」の考え方をもとに作りました。カテゴリはモチーフ・場所・状況・立場・感情・関係・展開・構図など13種類です。</p>
+<p class="note">※東方・ブルアカのキャラクターモードは、二次創作のお題としてキャラクター名のみをお借りしています。画像や公式素材は使っていません。各作品の権利はそれぞれの権利者に帰属します。</p>
+</section>
+
+<footer><p><a href="index.html">tyana.blog トップへ戻る</a></p></footer>
+</div>
+
+<script>
+const DATA = {
+"モチーフ":["スケルトン（クリア）筐体","鏡越し自撮り","ラフ線を残した線画","リミナルスペース","メカ義手・義足","マッチングアプリ","裏の顔","裏アカ","プリクラ","割れたスマホ画面","使い捨てカメラ","お守り","ガチャガチャ","鍵","手紙","絆創膏","リボン","ヘアピン","自販機の光","写真立て","日記帳","信号機","観覧車","傘","ネオン看板","桜","雪","花火","クリアバッグ","ブラウン管テレビ","トゲ付きチョーカー","レトロPC","猫耳キャップ","透明な時計","赤ペン注釈","ステッカー","フィギュア","うさ耳キャップ"],
+"生き物・身体の部分":["変な生き物","角","白い長い髪","ケモ耳","インナーカラー（青）","インナーカラー（赤）","うさ耳","ツインテール","クマ耳としっぽ","タコの触手","ヤモリ","狐耳","鳥","うさぎ","猫","八重歯","蝶","犬","ほくろ","魚"],
+"小物":["眼鏡","ランドセル","ぬいぐるみ","ゲーム機","カラビナ","ライター","たまごっち","ヘッドホンとマイク","スケボー","ニキシー管時計","ステッカーだらけの携帯機","カセットテープ","腕時計","コップ","傘立て","イヤホン","財布","タオル","スマホ","マグカップ"],
+"植物":["ドライフラワー","花柄（浴衣）","植物人間","チューリップ","サボテン","ひまわり","彼岸花","朝顔","多肉植物","菜の花","紫陽花","銀杏","紅葉","椿","藤","コスモス","睡蓮","金木犀"],
+"服装":["チュール","白い靴","キルティング","デニム","フード","キャップ","メイド服","パーカー","ブルゾン","レザー","スク水","チェックのプリーツスカート","牛柄パジャマ","ルーズソックス","レッグウォーマー","浴衣","キョンシー衣装とお札","コスプレ","クロックス","便所サンダル","裸 雨具"],
+"食べ物":["いちご","マカロン","ペロペロキャンディ","スイカ","焚き火で焼く魚","ラーメン","おにぎり","ショートケーキ","たこ焼き","プリン","みかん","チョコレート","かき氷","ソフトクリーム","パンケーキ","カレー","餃子","味噌汁","唐揚げ","焼きそば"],
+"場所":["浮き輪とアヒルのあるプール","エスカレーター","体育館","ゲームセンター","洗濯物のあるベランダ","コンビニ店内","仮眠室","修理店","水族館","カラオケ","廊下","下宿","酒場","バイト先","密室","神社","商店街","映画館","駅のホーム","屋上","プール","公園","図書館"],
+"色・雰囲気":["青","モノクロ＋赤","ピンクと水色","ティールグリーンの単色背景","黒背景に白い矩形フレーム","オレンジ単色背景","セピア","夜の青","蛍光色","虹色","夕焼け色","モノトーン","透明感","影の濃さ","パステル","朝の光","金色","水色","赤","黒","白"],
+"構図":["太ももの辺りから描く","煽り","足の裏を大きめに描く","頭を上から見た図","俯瞰","横顔","見切れ構図","後ろ姿","太ももを下から見た図","手のひらを正面に見せた図","顔アップ","対角線構図","魚眼レンズ","前屈みを上から見下ろす","耳を触る手のクロップ","目だけを帯状に積む","スカートの裾から脚だけを切り取る","ベッドに横たわる姿の見下ろし","椅子に座って振り向く","膝を曲げて座る全身を斜めから","スケボーの宙返りを2コマで","跳躍を斜めから捉える","四つん這いポーズ","両手をこちらに伸ばす魚眼構図","手を画面手前に大きく伸ばすパース","頭の角度を並べたグリッド","フレームからはみ出す","全身立ち絵を2枚並べ背景に薄く顔を置く","足元を手前に置いて中庭を見上げる","場面入りワイド1コマ","前景クロップ（ドア枠・家具）","引きから寄り","主観コマ（読者目線）","カメラの高さ＝力関係","客観コマ（横から二人）","手だけクロップイン","保持の「ため」","決めセリフ前の間","縦長コマで相手を画面外へ","鏡の両立構図","説明は引き・感情は寄り","同じ構図の2コマ繰り返し","ハードカットの場面転換","手元・小物のインサート","無言コマ"],
+"状況":["深夜","撮影会","居候","雨宿り","配信中","閉店後","オフ会","不倫","卒業式の後","引っ越し前夜","祭りの夜","停電","終電後","雪の日","台風の日","締切前夜","猛暑日","再会","夜勤明け","朝帰り","残業","寝坊","休日出勤"],
+"立場":["先輩","配信者","飼育員","常連客","年上","人妻","陰キャ","彼女","奥さん","熟女","アイドル","主婦","店長","生徒会長","隣人","同僚","バイトリーダー","先生","幼なじみ","部下"],
+"感情・関係":["弱みを握る","届かない相手","秘密の共有","褒められると弱い","弱気","勝気","甘えたがり","背徳","生意気","憧れ","押しに弱い","塩対応","無防備","警戒心","独占欲","照れ","嫉妬","素直","意地っ張り","甘え"],
+"展開":["わからせ","逆寝取り","常識改変","催眠","快楽堕ち","陥落","悪堕ち","寝取り","ハーレム","沼る","敗北","イチャラブ","指導","誘惑","逆転","秘密バレ","約束","別れ","約束破り","和解","告白","誤解"]
+};
+const cats = Object.keys(DATA);
+
+// 成人向け寄りの語：スイッチONのときだけ候補に含める（デフォルトOFF）
+const ADULT_WORDS = new Set(["人妻","奥さん","熟女","主婦","不倫","背徳","わからせ","逆寝取り","常識改変","催眠","快楽堕ち","悪堕ち","寝取り","ハーレム","スク水","四つん這いポーズ","裏アカ","マッチングアプリ","誘惑","指導","陥落","敗北","沼る"]);
+let adultOn = false;
+function pool(cat){ return adultOn ? DATA[cat] : DATA[cat].filter(w=>!ADULT_WORDS.has(w)); }
+
+const CHARS = {
+touhou:["博麗霊夢","霧雨魔理沙","ルーミア","大妖精","チルノ","紅美鈴","小悪魔","パチュリー・ノーレッジ","十六夜咲夜","レミリア・スカーレット","フランドール・スカーレット","レティ・ホワイトロック","橙","アリス・マーガトロイド","リリーホワイト","ルナサ・プリズムリバー","メルラン・プリズムリバー","リリカ・プリズムリバー","魂魄妖夢","西行寺幽々子","八雲藍","八雲紫","伊吹萃香","リグル・ナイトバグ","ミスティア・ローレライ","上白沢慧音","因幡てゐ","鈴仙・優曇華院・イナバ","八意永琳","蓬莱山輝夜","藤原妹紅","射命丸文","メディスン・メランコリー","風見幽香","小野塚小町","四季映姫・ヤマザナドゥ","秋静葉","秋穰子","鍵山雛","河城にとり","犬走椛","東風谷早苗","八坂神奈子","洩矢諏訪子","永江衣玖","比那名居天子","キスメ","黒谷ヤマメ","水橋パルスィ","星熊勇儀","古明地さとり","火焔猫燐","霊烏路空","古明地こいし","ナズーリン","多々良小傘","雲居一輪","村紗水蜜","寅丸星","聖白蓮","封獣ぬえ","姫海棠はたて","サニーミルク","ルナチャイルド","スターサファイア","幽谷響子","宮古芳香","吉弔八千慧","霍青娥","蘇我屠自古","物部布都","豊聡耳神子","二ッ岩マミゾウ","わかさぎ姫","赤蛮奇","今泉影狼","九十九弁々","九十九八橋","鬼人正邪","少名針妙丸","堀川雷鼓","宇佐見菫子","清蘭","鈴瑚","ドレミー・スイート","稀神サグメ","クラウンピース","純狐","ヘカーティア・ラピスラズリ","エタニティラルバ","坂田ネムノ","高麗野あうん","矢田寺成美","爾子田里乃","丁礼田舞","摩多羅隠岐奈","戎瓔花","牛崎潤美","庭渡久侘歌","杖刀偶磨弓","埴安神袿姫","驪駒早鬼","天弓千亦","飯綱丸龍","玉造魅須丸","菅牧典","日白残無","三頭慧ノ子","天火人ちやり","豫母都日狭美","道神馴子","封獣チミ","茨木華扇","本居小鈴","宇佐見蓮子","マエリベリー・ハーン","稗田阿求","森近霖之助"],
+bluearchive:["砂狼シロコ","小鳥遊ホシノ","十六夜ノノミ","黒見セリカ","奥空アヤネ","陸八魔アル","浅黄ムツキ","鬼方カヨコ","伊草ハルカ","空崎ヒナ","天雨アコ","銀鏡イオリ","火宮チナツ","羽沼マコト","丹花イブキ","棗イロハ","京極サツキ","元宮チアキ","獅子堂イズミ","赤司ジュンコ","鰐渕アカリ","黒舘ハルナ","愛清フウカ","牛牧ジュリ","氷室セナ","鬼怒川カスミ","下倉メグ","早瀬ユウカ","生塩ノア","黒崎コユキ","美甘ネル","一之瀬アスナ","室笠アカネ","角楯カリン","音瀬コタマ","小鈎ハレ","明星ヒマリ","和泉元エイミ","天童アリス","才羽モモイ","才羽ミドリ","花岡ユズ","豊見コトリ","白石ウタハ","猫塚ヒビキ","乙花スミレ","各務チヒロ","阿慈谷ヒフミ","白洲アズサ","下江コハル","浦和ハナコ","剣先ツルギ","仲正イチカ","静山マシロ","蒼森ミネ","鷲見セリナ","歌住サクラコ","伊落マリー","若葉ヒナタ","聖園ミカ","桐藤ナギサ","百合園セイア","杏山カズサ","栗村アイリ","柚鳥ナツ","伊原木ヨシミ","古関ウイ","円堂シミコ","守月スズミ","宇沢レイサ","久田イズナ","和楽チセ","春日ツバキ","桑上カホ","桐生キキョウ","水羽ミモリ","河和シズコ","里浜ウミカ","勇美カエデ","連河チェリノ","佐城トモエ","池倉マリナ","秋泉モミジ","天見ノドカ","間宵シグレ","姫木メル","春原シュン","春原ココナ","薬子サヤ","竜華キサキ","近衛ミナ","朱城ルミ","錠前サオリ","秤アツコ","戒野ミサキ","槌永ヒヨリ","月雪ミヤコ","空井サキ","霞沢ミユ","風倉モエ","七度ユキノ","申谷カイ","尾刃カンナ","中務キリノ","合歓垣フブキ","志真コノカ","狐坂ワカモ","不知火カヤ","扇喜アオイ","アロナ","プラナ"]
+};
+let mode = "touhou";
+document.getElementById('modeBtns').addEventListener('click', e=>{
+  const b=e.target.closest('.mode'); if(!b||spinning) return;
+  mode=b.dataset.mode;
+  document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x===b));
+  state=[null,null,null,null]; locked=[false,false,false,false];
+  document.querySelectorAll('.lock').forEach(x=>x.classList.remove('on'));
+  resultEl.textContent='';
+});
+
+const reelsEl = document.getElementById('reels');
+const resultEl = document.getElementById('result');
+let state = [null,null,null,null];
+let locked = [false,false,false,false];
+let spinning = false;
+
+function reelHTML(i){
+  return '<div class="reel" id="reel'+i+'"><span class="cat">？？？</span><span class="word">レバーを引いてね</span><button class="lock" data-i="'+i+'">固定</button></div>';
+}
+reelsEl.innerHTML = [0,1,2,3].map(reelHTML).join('');
+reelsEl.addEventListener('click', e=>{
+  const b = e.target.closest('.lock'); if(!b || spinning) return;
+  const i = +b.dataset.i; locked[i] = !locked[i]; b.classList.toggle('on', locked[i]);
+});
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function setReel(i, cat, word){
+  const r = document.getElementById('reel'+i);
+  r.querySelector('.cat').textContent = cat;
+  const w = r.querySelector('.word');
+  w.textContent = word;
+  w.classList.toggle('long', word.length > 12);
+}
+function spin(){
+  if(spinning) return; spinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  const usedCats = state.map(s=>s && s.cat);
+  const targets = state.map((s,i)=>{
+    if(locked[i] && s) return s;
+    if(i === 0){
+      return {cat: mode === 'touhou' ? '東方キャラ' : 'ブルアカキャラ', word: pick(CHARS[mode])};
+    }
+    let cat; do { cat = pick(cats); } while(usedCats.includes(cat));
+    usedCats[i] = cat;
+    return {cat, word: pick(pool(cat))};
+  });
+  let done = 0;
+  targets.forEach((t,i)=>{
+    const r = document.getElementById('reel'+i);
+    if(locked[i] && state[i]){ done++; return; }
+    r.classList.add('spinning'); r.classList.remove('stopped');
+    const iv = setInterval(()=>{ const c = pick(cats); setReel(i, c, pick(pool(c))); }, 60);
+    setTimeout(()=>{
+      clearInterval(iv);
+      setReel(i, t.cat, t.word);
+      r.classList.remove('spinning'); r.classList.add('stopped');
+      state[i] = t; done++;
+      if(done === 4) finish();
+    }, 700 + i*450);
+  });
+  if(done === 4) finish();
+}
+function finish(){
+  spinning = false;
+  document.getElementById('spinBtn').disabled = false;
+  const text = state[0].word + 'が' + state.slice(1).map(s=>s.word).join('・') + 'の場面にいるところ';
+  resultEl.textContent = text;
+  document.getElementById('copyBtn').disabled = false;
+  document.getElementById('shareBtn').disabled = false;
+}
+document.getElementById('adultToggle').addEventListener('change', e=>{ adultOn = e.target.checked; });
+document.getElementById('spinBtn').addEventListener('click', spin);
+document.getElementById('copyBtn').addEventListener('click', async ()=>{
+  const text = 'わくわくスロット キャラ版：' + resultEl.textContent.replace(/（コピーしました）$/,'');
+  try { await navigator.clipboard.writeText(text); resultEl.textContent = text + '（コピーしました）'; }
+  catch(e){ resultEl.textContent = text; }
+});
+document.getElementById('shareBtn').addEventListener('click', ()=>{
+  const text = 'わくわくスロット キャラ版で引いたお題：' + resultEl.textContent.replace(/（コピーしました）$/,'') + ' #わくわくスロット';
+  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank', 'noopener');
+});
+// レバー：クリック or 下ドラッグで引く
+const lever = document.getElementById('lever');
+let dragY = null;
+lever.addEventListener('pointerdown', e=>{ dragY = e.clientY; lever.setPointerCapture(e.pointerId); });
+lever.addEventListener('pointermove', e=>{
+  if(dragY === null) return;
+  const dy = Math.max(0, Math.min(180, e.clientY - dragY));
+  lever.style.top = (-14 + dy) + 'px';
+});
+lever.addEventListener('pointerup', e=>{
+  const dy = dragY === null ? 0 : e.clientY - dragY;
+  dragY = null;
+  lever.style.transition = 'top .25s ease-out';
+  lever.style.top = '-14px';
+  setTimeout(()=>{ lever.style.transition = ''; }, 260);
+  if(dy > 40 || dy === 0) spin();
+});
+lever.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); spin(); } });
+</script>
+</body>
+</html>
