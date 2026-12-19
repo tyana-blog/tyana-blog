@@ -48,6 +48,10 @@ button:disabled { opacity:.4; cursor:default; }
 .result { margin-top:24px; border-top:1px solid #ddd; padding-top:16px; font-size:18px; font-weight:700; min-height:36px; }
 .adult-switch { font-size:14px; color:#333; display:flex; align-items:center; gap:8px; cursor:pointer; }
 .adult-switch input { width:18px; height:18px; accent-color:#1d4ed8; }
+.char-fix { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:16px; font-size:14px; }
+.char-fix select { max-width:100%; padding:8px 10px; border:2px solid #111; background:#fff; color:#111; font:inherit; }
+.char-fix label { display:flex; align-items:center; gap:8px; cursor:pointer; }
+.char-fix input { width:18px; height:18px; accent-color:#1d4ed8; }
 footer { margin-top:64px; padding-top:20px; border-top:1px solid #ddd; font-size:13px; color:#666; }
 @media (max-width:560px){ .reel .word{font-size:22px} .reel .word.long{font-size:17px} .lever-box{width:52px} }
 </style>
@@ -69,6 +73,12 @@ footer { margin-top:64px; padding-top:20px; border-top:1px solid #ddd; font-size
   <button class="sub mode" data-mode="nikke">ニケキャラ</button>
   <button class="sub mode" data-mode="trickcal">トリッカルキャラ</button>
   <button class="sub mode" data-mode="girlsfrontline">ドルフロキャラ</button>
+</div>
+<div class="char-fix">
+  <label>キャラ固定
+    <select id="charSelect" aria-label="固定するキャラ"></select>
+  </label>
+  <label><input type="checkbox" id="fixCharToggle"> このキャラに固定する</label>
 </div>
 
 <div class="slot-area">
@@ -142,6 +152,23 @@ girlsfrontline:["M4A1","M16A1","ST AR-15","M4 SOPMOD II","RO635","UMP45","UMP9",
 };
 const MODE_LABELS = {touhou:'東方キャラ',bluearchive:'ブルアカキャラ',azurlane:'アズレンキャラ',nikke:'ニケキャラ',trickcal:'トリッカルキャラ',girlsfrontline:'ドルフロキャラ'};
 let mode = "touhou";
+const charSelect = document.getElementById('charSelect');
+const fixCharToggle = document.getElementById('fixCharToggle');
+function populateCharSelect(selected){
+  charSelect.innerHTML = CHARS[mode].map(name=>'<option value="'+name.replace(/"/g,'&quot;')+'">'+name+'</option>').join('');
+  if(selected && CHARS[mode].includes(selected)) charSelect.value = selected;
+}
+function saveCharFix(){
+  try { localStorage.setItem('wakuwaku-char-fix-v1', JSON.stringify({enabled:fixCharToggle.checked, mode, char:charSelect.value})); } catch(e) {}
+}
+function applyFixedChar(){
+  if(!fixCharToggle.checked || !charSelect.value) return;
+  state[0] = {cat: MODE_LABELS[mode] || 'キャラ', word: charSelect.value};
+  locked[0] = true;
+  setReel(0, state[0].cat, state[0].word);
+  const lockBtn = document.querySelector('.lock[data-i="0"]');
+  if(lockBtn) lockBtn.classList.add('on');
+}
 document.getElementById('modeBtns').addEventListener('click', e=>{
   const b=e.target.closest('.mode'); if(!b||spinning) return;
   mode=b.dataset.mode;
@@ -149,6 +176,19 @@ document.getElementById('modeBtns').addEventListener('click', e=>{
   state=[null,null,null,null]; locked=[false,false,false,false];
   document.querySelectorAll('.lock').forEach(x=>x.classList.remove('on'));
   resultEl.textContent='';
+  populateCharSelect();
+  applyFixedChar();
+  saveCharFix();
+});
+charSelect.addEventListener('change', ()=>{ applyFixedChar(); saveCharFix(); });
+fixCharToggle.addEventListener('change', ()=>{
+  if(fixCharToggle.checked) applyFixedChar();
+  else {
+    locked[0] = false;
+    const lockBtn = document.querySelector('.lock[data-i="0"]');
+    if(lockBtn) lockBtn.classList.remove('on');
+  }
+  saveCharFix();
 });
 
 const reelsEl = document.getElementById('reels');
@@ -161,9 +201,22 @@ function reelHTML(i){
   return '<div class="reel" id="reel'+i+'"><span class="cat">？？？</span><span class="word">レバーを引いてね</span><button class="lock" data-i="'+i+'">固定</button></div>';
 }
 reelsEl.innerHTML = [0,1,2,3].map(reelHTML).join('');
+try {
+  const saved = JSON.parse(localStorage.getItem('wakuwaku-char-fix-v1') || 'null');
+  if(saved && CHARS[saved.mode]){
+    mode = saved.mode;
+    document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on', x.dataset.mode === mode));
+    populateCharSelect(saved.char);
+    fixCharToggle.checked = !!saved.enabled;
+  } else {
+    populateCharSelect();
+  }
+} catch(e) { populateCharSelect(); }
+applyFixedChar();
 reelsEl.addEventListener('click', e=>{
   const b = e.target.closest('.lock'); if(!b || spinning) return;
   const i = +b.dataset.i; locked[i] = !locked[i]; b.classList.toggle('on', locked[i]);
+  if(i === 0 && !locked[i] && fixCharToggle.checked){ fixCharToggle.checked = false; saveCharFix(); }
 });
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function setReel(i, cat, word){
@@ -180,7 +233,7 @@ function spin(){
   const targets = state.map((s,i)=>{
     if(locked[i] && s) return s;
     if(i === 0){
-      return {cat: MODE_LABELS[mode] || 'キャラ', word: pick(CHARS[mode])};
+      return {cat: MODE_LABELS[mode] || 'キャラ', word: fixCharToggle.checked && charSelect.value ? charSelect.value : pick(CHARS[mode])};
     }
     let cat; do { cat = pick(cats); } while(usedCats.includes(cat));
     usedCats[i] = cat;
